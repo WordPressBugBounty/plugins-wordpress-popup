@@ -766,6 +766,9 @@ class Hustle_Entry_Model {
 				if ( strlen( $string_value ) > $truncate ) {
 					$string_value = substr( $string_value, 0, $truncate ) . '...';
 				}
+				if ( $allow_html ) {
+					$string_value = esc_html( $string_value );
+				}
 				break;
 		}
 

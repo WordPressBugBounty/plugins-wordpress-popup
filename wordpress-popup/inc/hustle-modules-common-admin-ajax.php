@@ -750,6 +750,10 @@ if ( ! class_exists( 'Hustle_Modules_Common_Admin_Ajax' ) ) :
 			}
 
 			$data = $this->apply_import_filters( $data, $module->module_mode );
+			
+			if ( ! empty( $data['meta'] ) && is_array( $data['meta'] ) ) {
+				$data['meta'] = $module->sanitize_module( $data['meta'] );
+			}
 
 			// Import the module's metas.
 			$current_data = $module->get_module_metas_as_array();
