@@ -46,16 +46,6 @@ class Hustle_Dashboard_Admin extends Hustle_Admin_Page_Abstract {
 	}
 
 	/**
-	 * Actions to be performed on Dashboard page.
-	 *
-	 * @since 4.0.4
-	 */
-	public function current_page_loaded() {
-		parent::current_page_loaded();
-		$this->export_module();
-	}
-
-	/**
 	 * Register Hustle's parent menu.
 	 * Call the parent method to add the submenu page for Dashboard.
 	 *

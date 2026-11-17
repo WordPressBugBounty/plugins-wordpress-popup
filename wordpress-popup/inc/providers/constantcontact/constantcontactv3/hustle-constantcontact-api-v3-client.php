@@ -218,42 +218,91 @@ class Hustle_Contact_API_V3_Client {
 	}
 
 	/**
-	 * Get error message from response
+	 * Get an error message from response.
 	 *
 	 * @param WP_Error|array $response Response object.
-	 * @return array
+	 *
+	 * @return array|string
 	 */
 	private function get_response_errors( $response ) {
 		$response_text = wp_remote_retrieve_body( $response );
 		$error_data    = json_decode( $response_text, true );
 
-		if ( is_array( $error_data ) ) {
-			$errors = array_map(
-				function ( $error ) {
-					return $error['error_message'];
-				},
-				$error_data
-			);
-			return $errors;
+		if ( ! is_array( $error_data ) ) {
+			return $response_text;
 		}
 
-		return $response_text;
+		if ( $this->is_error_object( $error_data ) ) {
+			$message = $this->extract_error_message( $error_data );
+			return '' !== $message ? array( $message ) : $response_text;
+		}
+
+		$errors = array();
+		foreach ( $error_data as $error ) {
+			if ( is_string( $error ) && '' !== $error ) {
+				$errors[] = $error;
+				continue;
+			}
+
+			if ( is_array( $error ) ) {
+				$message = $this->extract_error_message( $error );
+				if ( '' !== $message ) {
+					$errors[] = $message;
+				}
+			}
+		}
+
+		return ! empty( $errors ) ? $errors : $response_text;
+	}
+
+	/**
+	 * Whether decoded JSON is one error object rather than a list of them.
+	 *
+	 * @param array $error_data Decoded response body.
+	 *
+	 * @return bool
+	 */
+	private function is_error_object( $error_data ) {
+		return array_key_exists( 'error_message', $error_data )
+			|| array_key_exists( 'error_key', $error_data )
+			|| array_key_exists( 'error', $error_data )
+			|| array_key_exists( 'error_description', $error_data );
+	}
+
+	/**
+	 * Pull a human-readable message from one error object.
+	 *
+	 * @param array $error Error object.
+	 *
+	 * @return string
+	 */
+	private function extract_error_message( $error ) {
+		foreach ( array( 'error_message', 'error_description', 'message', 'error', 'error_key' ) as $key ) {
+			if ( ! empty( $error[ $key ] ) && is_string( $error[ $key ] ) ) {
+				return $error[ $key ];
+			}
+		}
+
+		return '';
 	}
 
 	/**
 	 * Get formatted error message
 	 *
-	 * @param string $format Format string.
-	 * @param array  $errors Array of error messages.
+	 * @param string       $format Format string.
+	 * @param array|string $errors Array of error messages, or a raw response body.
 	 * @return string
 	 */
 	private function get_formatted_error_message( $format, $errors ) {
 		if ( is_array( $errors ) ) {
-			$errors = implode( ' ', $errors );
-			return sprintf( $format, $errors ); // phpcs:ignore
+			$errors = implode( ' ', array_filter( $errors, 'is_string' ) );
 		}
 
-		return '';
+		if ( is_string( $errors ) && '' !== $errors ) {
+			return sprintf( $format, $errors ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
+		}
+
+		return sprintf( $format, __( 'Unknown error.', 'hustle' ) );
 	}
 
 	/**

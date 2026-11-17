@@ -51,7 +51,7 @@ class Hustle_Module_Front_Ajax {
 	 * @param array  $form_data The submitted form data.
 	 * @return string final value
 	 */
-	private function maybe_replace_to_field( $value, $form_data ) {
+	private static function maybe_replace_to_field( $value, $form_data ) {
 		if ( ! empty( $value ) && '{' === $value[0] && '}' === substr( $value, -1 ) ) {
 			$field = trim( $value, '{}' );
 			$value = ! empty( $form_data[ $field ] ) ? $form_data[ $field ] : $value;
@@ -63,12 +63,17 @@ class Hustle_Module_Front_Ajax {
 	/**
 	 * Replace common placeholders and current field placeholders
 	 *
+	 * The submitted values are escaped for the context they're put into. The 'html'
+	 * context is meant for texts that already hold markup, such as the email bodies,
+	 * where a submitted value has to be escaped so it can't be read as markup itself.
+	 *
 	 * @param int    $module_id Module ID.
 	 * @param string $text Text.
 	 * @param array  $form_data Submitted data.
+	 * @param string $context Context the text is used in, either 'text' or 'html'.
 	 * @return string Replaced text
 	 */
-	private function replace_placeholders( $module_id, $text, $form_data ) {
+	public static function replace_placeholders( $module_id, $text, $form_data, $context = 'text' ) {
 		preg_match_all( '/\{[^}]*\}/', $text, $matches );
 
 		if ( ! empty( $matches[0] ) && is_array( $matches[0] ) ) {
@@ -88,9 +93,13 @@ class Hustle_Module_Front_Ajax {
 					$value = $site_placeholders[ $placeholder ];
 				} else {
 					// find field placeholders.
-					$value = $this->maybe_replace_to_field( $placeholder, $form_data );
+					$value = self::maybe_replace_to_field( $placeholder, $form_data );
 					if ( $value !== $placeholder ) {
-						$value = Opt_In_Utils::encode_shortcode_brackets( $value );
+						if ( 'html' === $context ) {
+							$value = Opt_In_Utils::escape_submitted_value( $value );
+						} else {
+							$value = Opt_In_Utils::encode_shortcode_brackets( $value );
+						}
 					}
 				}
 
@@ -177,8 +186,8 @@ class Hustle_Module_Front_Ajax {
 		$subject = apply_filters( 'hustle_automated_email_email_subject', $email_subject, $module_id, $data, $form_data );
 		$body    = apply_filters( 'hustle_automated_email_email_body', $email_body, $module_id, $data, $form_data );
 
-		$to   = $this->replace_placeholders( $module_id, $to, $form_data );
-		$body = $this->replace_placeholders( $module_id, $body, $form_data );
+		$to   = self::replace_placeholders( $module_id, $to, $form_data );
+		$body = self::replace_placeholders( $module_id, $body, $form_data, 'html' );
 
 		// Replace {hustle_unsubscribe_link} placeholder.
 		if ( false !== strpos( $body, '{hustle_unsubscribe_link}' ) ) {
@@ -191,7 +200,7 @@ class Hustle_Module_Front_Ajax {
 			$body = str_replace( '{hustle_unsubscribe_link}', esc_url( $unsubscribe_url ), $body );
 		}
 
-		$subject = $this->replace_placeholders( $module_id, $subject, $form_data );
+		$subject = self::replace_placeholders( $module_id, $subject, $form_data );
 
 		// Send the email right away if it's set as 'instant'.
 		if ( 'instant' === $emails_settings['email_time'] ) {
@@ -226,8 +235,8 @@ class Hustle_Module_Front_Ajax {
 			// time settings.
 			$time = ! empty( $emails_settings['time'] ) ? $emails_settings['time'] : '';
 			$day  = ! empty( $emails_settings['day'] ) ? $emails_settings['day'] : '';
-			$time = $this->maybe_replace_to_field( $time, $form_data );
-			$day  = $this->maybe_replace_to_field( $day, $form_data );
+			$time = self::maybe_replace_to_field( $time, $form_data );
+			$day  = self::maybe_replace_to_field( $day, $form_data );
 
 			// delay settings.
 			$delay_time = ! empty( $emails_settings['schedule_auto_email_time'] ) ? (int) $emails_settings['schedule_auto_email_time'] : 0;
@@ -281,6 +290,15 @@ class Hustle_Module_Front_Ajax {
 
 		if ( ! $module->active ) {
 			wp_send_json_error( __( 'Module is not active', 'hustle' ) );
+		}
+
+		// The schedule hides the module, but its form can still be posted here directly.
+		// Visibility controls display placement, not submission access. Rechecking page context
+		// or display counts here can reject a form that was legitimately shown.
+		// Ssharing modules don't have schedules.
+		if ( Hustle_Module_Model::SOCIAL_SHARING_MODULE !== $module->module_type
+				&& ! $module->get_settings()->is_currently_scheduled() ) {
+			wp_send_json_error( __( 'Module is not currently scheduled', 'hustle' ) );
 		}
 
 		// Action called before full form submit.
@@ -492,10 +510,10 @@ class Hustle_Module_Front_Ajax {
 
 			$emails_settings = $module->get_emails()->to_array();
 			$fields_array    = wp_list_pluck( $field_data_array, 'value', 'name' );
-			$success_message = $this->parse_message_with_fields_placeholders( $emails_settings['success_message'], $placeholder_array );
+			$success_message = self::render_success_message( $emails_settings['success_message'], $placeholder_array );
 			$success_message = apply_filters( 'hustle_parsed_success_message', $success_message, $module_id, $module_sub_type, $form_data );
 
-			$redirect_url = $this->parse_message_with_fields_placeholders( $emails_settings['redirect_url'], $placeholder_array );
+			$redirect_url = Opt_In_Utils::replace_placeholders_in_url( stripslashes( $emails_settings['redirect_url'] ), $placeholder_array );
 
 			/**
 			 * Filters the URL to redirect to on success.
@@ -520,7 +538,7 @@ class Hustle_Module_Front_Ajax {
 			$redirect_tab = apply_filters( 'hustle_success_redirect_tab', $emails_settings['redirect_tab'], $module_id, $module_sub_type, $form_data );
 
 			$response = array(
-				'message'  => do_shortcode( wp_kses_post( $success_message ) ),
+				'message'  => $success_message,
 				'success'  => true,
 				'errors'   => array(),
 				'behavior' => array(
@@ -542,20 +560,21 @@ class Hustle_Module_Front_Ajax {
 				! empty( $emails_settings['notification_email'] ) &&
 				! empty( $emails_settings['notification_email_recipient'] )
 			) {
-				$notification_recipient = $this->replace_placeholders(
+				$notification_recipient = self::replace_placeholders(
 					$module_id,
 					$emails_settings['notification_email_recipient'],
 					$form_data
 				);
-				$notification_subject   = $this->replace_placeholders(
+				$notification_subject   = self::replace_placeholders(
 					$module_id,
 					sanitize_text_field( $emails_settings['notification_email_subject'] ),
 					$form_data
 				);
-				$notification_body      = $this->replace_placeholders(
+				$notification_body      = self::replace_placeholders(
 					$module_id,
 					wp_kses_post( $emails_settings['notification_email_body'] ),
-					$form_data
+					$form_data,
+					'html'
 				);
 
 				// Send the notification email right away.
@@ -822,23 +841,26 @@ class Hustle_Module_Front_Ajax {
 	}
 
 	/**
-	 * Replace placeholders
+	 * Renders the stored success message and puts the submitted values into it.
 	 *
-	 * @param string $raw_message Message.
-	 * @param array  $submitted_data Submitted data.
+	 * The stored message is sanitized and has its shortcodes rendered before the
+	 * submitted values are added to it. Form submissions are open to anonymous
+	 * visitors, so the values they submit must never reach do_shortcode(), which
+	 * would run any registered shortcode with the attributes they chose.
+	 *
+	 * @since 7.8.14.6
+	 * @param string $raw_message Stored success message.
+	 * @param array  $placeholders Placeholders as keys, submitted values as values.
 	 * @return string
 	 */
-	private function parse_message_with_fields_placeholders( $raw_message, $submitted_data ) {
+	public static function render_success_message( $raw_message, $placeholders ) {
+		if ( ! is_string( $raw_message ) ) {
+			return '';
+		}
 
-		$submitted_data = Opt_In_Utils::encode_shortcode_brackets( $submitted_data );
+		$message = do_shortcode( wp_kses_post( stripslashes( $raw_message ) ) );
 
-		$message = str_replace(
-			array_keys( $submitted_data ),
-			array_values( $submitted_data ),
-			stripslashes( $raw_message )
-		);
-
-		return $message;
+		return Opt_In_Utils::replace_placeholders_in_html( $message, $placeholders );
 	}
 
 	/**
@@ -1072,15 +1094,13 @@ class Hustle_Module_Front_Ajax {
 			// Handle 'choose_list' form step.
 			if ( isset( $sanitized_data['form_step'] ) && 'choose_list' === $sanitized_data['form_step'] ) {
 
-				if ( ! empty( $sanitized_data['skip_confirmation'] ) ) {
-					$sanitized_data['lists_id'] = $modules_id;
-				}
+				$lists_id = self::get_lists_to_unsubscribe( $sanitized_data, $modules_id );
 
 				// If the lists are defined, submit the email with the nonce.
-				if ( ! empty( $sanitized_data['lists_id'] ) && isset( $sanitized_data['current_url'] ) ) {
+				if ( ! empty( $lists_id ) && isset( $sanitized_data['current_url'] ) ) {
 
 					// Do the process to send the unsubscription email.
-					$email_processed = Hustle_Mail::handle_unsubscription_user_email( $email, $sanitized_data['lists_id'], $sanitized_data['current_url'] );
+					$email_processed = Hustle_Mail::handle_unsubscription_user_email( $email, $lists_id, $sanitized_data['current_url'] );
 
 					if ( $email_processed ) {
 
@@ -1108,7 +1128,7 @@ class Hustle_Module_Front_Ajax {
 					'modules_id'  => $modules_id,
 					'module'      => $module,
 					'email'       => $email,
-					'current_url' => $sanitized_data['current_url'],
+					'current_url' => isset( $sanitized_data['current_url'] ) ? $sanitized_data['current_url'] : '',
 					'messages'    => $messages,
 				);
 				$renderer = new Hustle_Layout_Helper();
@@ -1128,6 +1148,32 @@ class Hustle_Module_Front_Ajax {
 		}
 
 		wp_send_json_success( $sanitized_data );
+	}
+
+	/**
+	 * Returns the module ids the email should be unsubscribed from.
+	 *
+	 * The submitted list ids are request data, so they're kept only when the
+	 * email is actually subscribed to them. That keeps module ids the sender
+	 * chose from being stored against the unsubscribe token.
+	 *
+	 * @since 7.8.14.6
+	 * @param array $sanitized_data Submitted data.
+	 * @param array $modules_id Module ids this email is subscribed to.
+	 * @return array
+	 */
+	public static function get_lists_to_unsubscribe( $sanitized_data, $modules_id ) {
+		$modules_id = array_map( 'strval', array_filter( (array) $modules_id, 'is_scalar' ) );
+
+		// Nothing to choose from: unsubscribe from every list the email is in.
+		if ( ! empty( $sanitized_data['skip_confirmation'] ) ) {
+			return array_values( $modules_id );
+		}
+
+		$submitted = isset( $sanitized_data['lists_id'] ) ? (array) $sanitized_data['lists_id'] : array();
+		$submitted = array_map( 'strval', array_filter( $submitted, 'is_scalar' ) );
+
+		return array_values( array_intersect( $submitted, $modules_id ) );
 	}
 
 	/**

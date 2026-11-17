@@ -750,7 +750,7 @@ if ( ! class_exists( 'Hustle_Modules_Common_Admin_Ajax' ) ) :
 			}
 
 			$data = $this->apply_import_filters( $data, $module->module_mode );
-			
+
 			if ( ! empty( $data['meta'] ) && is_array( $data['meta'] ) ) {
 				$data['meta'] = $module->sanitize_module( $data['meta'] );
 			}
@@ -924,6 +924,67 @@ if ( ! class_exists( 'Hustle_Modules_Common_Admin_Ajax' ) ) :
 		}
 
 		/**
+		 * Whether the current user is allowed to preview the given module.
+		 *
+		 * Previewing renders a module regardless of its status and of its visibility
+		 * conditions, so it's limited to the users who are allowed to edit it.
+		 *
+		 * @since 7.8.14.6
+		 *
+		 * @param int $module_id Id of the module about to be rendered.
+		 * @return bool
+		 */
+		public static function is_module_preview_allowed( $module_id ) {
+
+			$module_id = (int) $module_id;
+			if ( ! $module_id ) {
+				return false;
+			}
+
+			return Opt_In_Utils::is_user_allowed( 'hustle_edit_module', $module_id );
+		}
+
+		/**
+		 * Get the markup of the given module as its Gutenberg block shows it.
+		 *
+		 * @since 7.8.14.6
+		 *
+		 * @param Hustle_Model $module Module to render.
+		 * @return string
+		 */
+		public static function get_block_markup( Hustle_Model $module ) {
+
+			if ( Hustle_Module_Model::EMBEDDED_MODULE === $module->module_type || Hustle_Module_Model::SOCIAL_SHARING_MODULE === $module->module_type ) {
+				$sub_type = Hustle_Module_Model::SHORTCODE_MODULE;
+			} else {
+				$sub_type = '';
+			}
+
+			// Preview skips the status and visibility gates, so it's only for the users who may edit the module.
+			$is_preview = self::is_module_preview_allowed( $module->module_id );
+
+			if ( ! $is_preview ) {
+				if ( ! $module->active ) {
+					return '';
+				}
+
+				// The frontend loader checks schedules before calling display().
+				if ( Hustle_Module_Model::SOCIAL_SHARING_MODULE !== $module->module_type && ! $module->get_settings()->is_currently_scheduled() ) {
+					return '';
+				}
+
+				// Cache compatibility can defer visibility checks to JavaScript on the frontend.
+				// This endpoint returns content directly, so enforce them here as well.
+				if ( ! $module->get_visibility()->is_allowed_to_display( $module->module_type, $sub_type ) ) {
+					return '';
+				}
+			}
+
+			// Always render as preview: the editor doesn't load the frontend script that reveals regular markup.
+			return $module->display( $sub_type, '', true );
+		}
+
+		/**
 		 * Render module
 		 */
 		public function render_module() {
@@ -942,14 +1003,11 @@ if ( ! class_exists( 'Hustle_Modules_Common_Admin_Ajax' ) ) :
 				wp_send_json_error();
 			}
 
-			if ( Hustle_Module_Model::EMBEDDED_MODULE === $module->module_type || Hustle_Module_Model::SOCIAL_SHARING_MODULE === $module->module_type ) {
-				$sub_type = Hustle_Module_Model::SHORTCODE_MODULE;
-			} else {
-				$sub_type = '';
+			$html  = self::get_block_markup( $module );
+			$style = '';
+			if ( '' !== $html ) {
+				$style = '<style type="text/css" class="hustle-module-styles-' . esc_attr( $module->id ) . '">' . $module->get_decorated()->get_module_styles( $module->module_type ) . '</style>';
 			}
-
-			$html  = $module->display( $sub_type, '', true );
-			$style = '<style type="text/css" class="hustle-module-styles-' . esc_attr( $module->id ) . '">' . $module->get_decorated()->get_module_styles( $module->module_type ) . '</style>';
 
 			$response = array(
 				'data'  => array(

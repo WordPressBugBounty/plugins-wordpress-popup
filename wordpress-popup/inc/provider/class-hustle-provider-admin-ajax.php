@@ -241,8 +241,8 @@ class Hustle_Provider_Admin_Ajax {
 
 		$post_data = ! empty( $_POST['data'] ) ? wp_unslash( $_POST['data'] ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 
-		$sanitized_data     = Opt_In_Utils::validate_and_sanitize_fields( $post_data, array( 'moduleId' => 'moduleId' ) );
-		$module_id          = isset( $sanitized_data['moduleId'] ) ? $sanitized_data['moduleId'] : '';
+		$sanitized_data = Opt_In_Utils::validate_and_sanitize_fields( $post_data, array( 'moduleId' => 'moduleId' ) );
+		$module_id      = isset( $sanitized_data['moduleId'] ) ? $sanitized_data['moduleId'] : '';
 		Opt_In_Utils::is_user_allowed_ajax( 'hustle_edit_module', $module_id );
 		$providers          = Hustle_Provider_Utils::get_registered_addons_grouped_by_form_connected( $module_id );
 		$connected_html     = $this->renderer->render(
@@ -493,7 +493,7 @@ class Hustle_Provider_Admin_Ajax {
 	public function insert_local_list() {
 		$this->validate_ajax();
 
-		$id     = filter_input( INPUT_POST, 'id', FILTER_VALIDATE_INT );
+		$id = filter_input( INPUT_POST, 'id', FILTER_VALIDATE_INT );
 		Opt_In_Utils::is_user_allowed_ajax( 'hustle_edit_module', $id );
 		$module = Hustle_Module_Model::new_instance( $id );
 

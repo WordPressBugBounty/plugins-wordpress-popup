@@ -75,10 +75,16 @@ class Hustle_Meta_Base_Visibility extends Hustle_Meta {
 		if ( empty( $all_conditions['conditions'] ) ) {
 			return true;
 		}
+		$simple_keys = array_merge( self::get_non_condition_properties(), self::simple_conditions() );
+
 		foreach ( $all_conditions['conditions'] as $conditions ) {
-			$complex_conditions = array_diff( array_keys( $conditions ), self::get_non_condition_properties(), self::simple_conditions() );
-			if ( $complex_conditions ) {
-				return false;
+			foreach ( $conditions as $key => $args ) {
+				// CPT conditions are keyed by post type slug, so detect them by their args as allowed_to_display() does.
+				$is_cpt = is_array( $args ) && isset( $args['postType'], $args['postTypeLabel'] );
+
+				if ( ! $is_cpt && ! in_array( $key, $simple_keys, true ) ) {
+					return false;
+				}
 			}
 		}
 
@@ -91,7 +97,21 @@ class Hustle_Meta_Base_Visibility extends Hustle_Meta {
 	 * @return array
 	 */
 	private static function simple_conditions() {
-		return array( 'pages', 'posts', 'tags', 'categories', 'archive_pages', 'page_templates', 'on_url', 'wp_conditions', 'wc_pages', 'wc_categories', 'wc_tags', 'wc_archive_pages', 'wc_static_pages' );
+		return array(
+			'pages',
+			'posts',
+			'tags',
+			'categories',
+			'archive_pages',
+			'page_templates',
+			'on_url',
+			'wp_conditions',
+			'wc_pages',
+			'wc_categories',
+			'wc_tags',
+			'wc_archive_pages',
+			'wc_static_pages',
+		);
 	}
 
 	/**

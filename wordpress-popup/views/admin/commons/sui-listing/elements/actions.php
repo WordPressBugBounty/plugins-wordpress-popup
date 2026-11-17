@@ -198,18 +198,26 @@ if ( empty( $dashboard ) && $can_edit ) :
 
 <?php endif; ?>
 
-	<?php // Export. ?>
-	<li>
-		<form method="post">
-			<input type="hidden" name="hustle_action" value="export">
-			<input type="hidden" name="id" value="<?php echo esc_attr( $module->id ); ?>">
-			<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'hustle_module_export' ) ); ?>">
-			<button>
-				<span class="sui-icon-cloud-migration" aria-hidden="true"></span>
-				<?php esc_html_e( 'Export', 'hustle' ); ?>
-			</button>
-		</form>
-	</li>
+	<?php
+	// Export. The whole configuration is handed out, so it follows the edit permission.
+	if ( $can_edit ) :
+		?>
+
+		<li>
+			<form method="post">
+				<input type="hidden" name="hustle_action" value="export">
+				<input type="hidden" name="id" value="<?php echo esc_attr( $module->id ); ?>">
+				<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( Hustle_Admin_Page_Abstract::get_module_export_nonce_action( $module->id ) ) ); ?>">
+				<button>
+					<span class="sui-icon-cloud-migration" aria-hidden="true"></span>
+					<?php esc_html_e( 'Export', 'hustle' ); ?>
+				</button>
+			</form>
+		</li>
+
+		<?php
+	endif;
+	?>
 
 	<?php
 	// Import.

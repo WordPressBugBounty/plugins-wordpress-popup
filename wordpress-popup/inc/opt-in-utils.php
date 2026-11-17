@@ -161,6 +161,85 @@ class Opt_In_Utils {
 	}
 
 	/**
+	 * Checks whether the given URL belongs to this site.
+	 *
+	 * Request supplied URLs must never be trusted to build links that are
+	 * emailed out or redirected to, or they can be pointed at a host the
+	 * attacker controls. The whole origin has to match: scheme, host and port.
+	 *
+	 * @since 7.8.14.6
+	 * @param string $url URL to check.
+	 * @return bool True when the URL points to this site.
+	 */
+	public static function is_internal_url( $url ) {
+		if ( ! is_string( $url ) || '' === $url ) {
+			return false;
+		}
+
+		if ( ! filter_var( $url, FILTER_VALIDATE_URL ) ) {
+			return false;
+		}
+
+		$url_parts  = wp_parse_url( $url );
+		$home_parts = wp_parse_url( home_url() );
+
+		if ( empty( $url_parts['scheme'] ) || empty( $url_parts['host'] ) || empty( $home_parts['host'] ) ) {
+			return false;
+		}
+
+		// 'javascript://example.com/%0aalert(1)' passes FILTER_VALIDATE_URL and
+		// reports this site's host, so the scheme has to be checked separately.
+		$scheme = strtolower( $url_parts['scheme'] );
+		if ( ! in_array( $scheme, array( 'http', 'https' ), true ) ) {
+			return false;
+		}
+
+		// Never downgrade an https site to plain http. The stored option is used
+		// because home_url() follows the current request, which can be https on
+		// a site that is set up for http.
+		$site_scheme = strtolower( (string) wp_parse_url( get_option( 'home' ), PHP_URL_SCHEME ) );
+		if ( 'http' === $scheme && 'https' === $site_scheme ) {
+			return false;
+		}
+
+		if ( strtolower( $url_parts['host'] ) !== strtolower( $home_parts['host'] ) ) {
+			return false;
+		}
+
+		// Another port on the same host can be a different application.
+		return self::get_non_default_port( $url_parts ) === self::get_non_default_port( $home_parts );
+	}
+
+	/**
+	 * Returns the port of a parsed URL, or null when it is the scheme's default.
+	 *
+	 * 'https://example.com' and 'https://example.com:443' are the same origin,
+	 * so an explicit default port is treated as no port at all.
+	 *
+	 * @since 7.8.14.6
+	 * @param array $url_parts Result of wp_parse_url().
+	 * @return int|null
+	 */
+	private static function get_non_default_port( $url_parts ) {
+		if ( ! isset( $url_parts['port'] ) ) {
+			return null;
+		}
+
+		$port          = (int) $url_parts['port'];
+		$scheme        = isset( $url_parts['scheme'] ) ? strtolower( $url_parts['scheme'] ) : '';
+		$default_ports = array(
+			'http'  => 80,
+			'https' => 443,
+		);
+
+		if ( isset( $default_ports[ $scheme ] ) && $default_ports[ $scheme ] === $port ) {
+			return null;
+		}
+
+		return $port;
+	}
+
+	/**
 	 * Checks if user is allowed to perform the ajax actions
 	 *
 	 * @since 4.0
@@ -523,6 +602,135 @@ class Opt_In_Utils {
 		}
 
 		return str_replace( array( '&#91;', '&#93;' ), array( '[', ']' ), $value );
+	}
+
+	/**
+	 * Escapes a submitted value so it can be inserted into already rendered HTML.
+	 *
+	 * The ampersands are escaped before the rest, so the value survives as the text
+	 * the visitor typed instead of being read as character references of its own.
+	 * Square brackets are kept, since the message is only put together once its
+	 * shortcodes have been run. The value is safe in both text and quoted attribute
+	 * context, URL attributes being handled as URLs instead.
+	 *
+	 * @since 7.8.14.6
+	 * @param mixed $value Submitted value.
+	 * @return mixed Escaped value, untouched when it isn't a string.
+	 */
+	public static function escape_submitted_value( $value ) {
+		if ( ! is_string( $value ) ) {
+			return $value;
+		}
+
+		return esc_attr( str_replace( '&', '&amp;', self::decode_shortcode_brackets( $value ) ) );
+	}
+
+	/**
+	 * Replaces the field placeholders of a rendered message with the submitted values.
+	 *
+	 * The message has to be sanitized and have its shortcodes rendered beforehand,
+	 * so the submitted values are the last thing put into it and nothing parses them.
+	 *
+	 * @since 7.8.14.6
+	 * @param string $message Rendered message holding the placeholders.
+	 * @param array  $placeholders Placeholders as keys, submitted values as values.
+	 * @return string
+	 */
+	public static function replace_placeholders_in_html( $message, $placeholders ) {
+		if ( ! is_string( $message ) || empty( $placeholders ) || false === strpos( $message, '{' ) ) {
+			return $message;
+		}
+
+		$message = self::replace_placeholders_in_url_attributes( $message, $placeholders );
+
+		$values = array();
+		foreach ( $placeholders as $placeholder => $value ) {
+			if ( ! is_scalar( $value ) ) {
+				continue;
+			}
+
+			$values[ $placeholder ] = self::escape_submitted_value( (string) $value );
+		}
+
+		return str_replace( array_keys( $values ), array_values( $values ), $message );
+	}
+
+	/**
+	 * Replaces the field placeholders of the URL attributes of a message.
+	 *
+	 * Escaping isn't enough for these. The stored message went through wp_kses_post()
+	 * before the submitted values were added to it, so nothing checks the protocol of
+	 * the URLs they end up in anymore. They're handled as URLs here instead.
+	 *
+	 * @since 7.8.14.6
+	 * @param string $message Rendered message holding the placeholders.
+	 * @param array  $placeholders Placeholders as keys, submitted values as values.
+	 * @return string
+	 */
+	private static function replace_placeholders_in_url_attributes( $message, $placeholders ) {
+		if ( ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+			return $message;
+		}
+
+		$uri_attributes = wp_kses_uri_attributes();
+		$processor      = new WP_HTML_Tag_Processor( $message );
+
+		while ( $processor->next_tag() ) {
+			$attributes = $processor->get_attribute_names_with_prefix( '' );
+
+			foreach ( (array) $attributes as $attribute ) {
+				if ( ! in_array( $attribute, $uri_attributes, true ) ) {
+					continue;
+				}
+
+				$url = $processor->get_attribute( $attribute );
+				if ( ! is_string( $url ) || false === strpos( $url, '{' ) ) {
+					continue;
+				}
+
+				$replaced = self::replace_placeholders_in_url( $url, $placeholders );
+				if ( $replaced !== $url ) {
+					$processor->set_attribute( $attribute, $replaced );
+				}
+			}
+		}
+
+		return $processor->get_updated_html();
+	}
+
+	/**
+	 * Replaces the field placeholders of a URL with the submitted values.
+	 *
+	 * A URL made of nothing but a placeholder is meant to be replaced by a whole
+	 * URL, so that value is sanitized as one. Everywhere else the value is only a
+	 * component of the URL and is encoded, so it stays in the component it was put
+	 * in and isn't interpreted by whatever handles the URL after us.
+	 *
+	 * @since 7.8.14.6
+	 * @param string $url URL holding the placeholders.
+	 * @param array  $placeholders Placeholders as keys, submitted values as values.
+	 * @return string
+	 */
+	public static function replace_placeholders_in_url( $url, $placeholders ) {
+		if ( ! is_string( $url ) || empty( $placeholders ) ) {
+			return $url;
+		}
+
+		$whole_url = trim( $url );
+		if ( isset( $placeholders[ $whole_url ] ) && is_scalar( $placeholders[ $whole_url ] ) ) {
+			return esc_url_raw( self::decode_shortcode_brackets( (string) $placeholders[ $whole_url ] ) );
+		}
+
+		$values = array();
+		foreach ( $placeholders as $placeholder => $value ) {
+			if ( ! is_scalar( $value ) ) {
+				continue;
+			}
+
+			$values[ $placeholder ] = rawurlencode( self::decode_shortcode_brackets( (string) $value ) );
+		}
+
+		return str_replace( array_keys( $values ), array_values( $values ), $url );
 	}
 
 	/**

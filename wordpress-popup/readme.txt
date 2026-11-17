@@ -1,6 +1,6 @@
 === Hustle - Email Marketing, Lead Generation, Optins, Popups ===
 Plugin Name: Hustle - Email Marketing, Lead Generation, Opt-ins, Popups
-Version: 7.8.14.5
+Version: 7.8.14.6
 Author: WPMU DEV
 Author URI: https://wpmudev.com/
 Contributors: WPMUDEV
@@ -8,7 +8,7 @@ Tags: marketing, popup, optin, newsletter, subscription form, email, advertise, 
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 7.8.14.5
+Stable tag: 7.8.14.6
 
 Setup email optin forms, popups, newsletter forms & subscription forms to generate email leads with the best marketing popup builder
 
@@ -21,7 +21,7 @@ Hustle lets you easily grow your mailing list or display targeted ads across you
 
 **Access unlimited pop-ups, slide-ins, and social shares from the start with [Hustle Pro](https://wpmudev.com/project/hustle/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=hustle-readme-above-the-fold&utm_content=hustle_pro).**
 
-Level up immediately with unlimited campaign creation + access to the full suite of WPMU DEV performance and marketing plugins. [Learn more about Pro](https://wpmudev.com/project/hustle/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=hustle-readme-above-the-fold&utm_content=learn_more). 
+Level up immediately with unlimited campaign creation + access to the full suite of WPMU DEV performance and marketing plugins. [Learn more about Pro](https://wpmudev.com/project/hustle/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=hustle-readme-above-the-fold&utm_content=learn_more).
 
 [youtube https://www.youtube.com/watch?v=oKgRSUdjcNg&feature=youtu.be]
 
@@ -189,6 +189,15 @@ We take plugin security incredibly seriously; if you have a bug or vulnerability
 
 == Changelog ==
 
+= 7.8.14.6 ( 2026-11-17 )
+
+- Improvement: Minor admin notice updates.
+- Fix: Custom post type visibility rules not working correctly when page caching is enabled.
+- Fix: Fatal error when connecting the Constant Contact integration.
+- Fix: PHP warning when previewing an Embed with Cloudflare Turnstile enabled.
+- Fix: Outdated Forminator icon in the upsell notice.
+- Fix: Security improvements (Credit: Benjamin Kincses)
+
 = 7.8.14.5 ( 2026-11-04 )
 
 - Fix: Security improvements
@@ -199,7 +208,7 @@ We take plugin security incredibly seriously; if you have a bug or vulnerability
 - Fix: Security improvements
 
 
-= 7.8.14.3 ( 2026-10-05 )
+= 7.8.14.3 ( 2026-10-01 )
 
 - Fix: Security improvements
 
@@ -211,7 +220,7 @@ We take plugin security incredibly seriously; if you have a bug or vulnerability
 
 = 7.8.14.1 ( 2026-07-08 )
 
-- Fix: Facebook Social Sharing module displaying an error notice on mobile devices.
+Fix: Facebook Social Sharing module displaying an error notice on mobile devices.
 
 
 = 7.8.14 ( 2026-06-24 )

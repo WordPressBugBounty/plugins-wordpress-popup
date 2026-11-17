@@ -1,12 +1,12 @@
-# Copyright (C) 2026 Hustle 7.8.14.5
-# This file is distributed under the same license as the Hustle 7.8.14.5 package.
+# Copyright (C) 2026 Hustle 7.8.14.6
+# This file is distributed under the same license as the Hustle 7.8.14.6 package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Hustle 7.8.14.5\n"
+"Project-Id-Version: Hustle 7.8.14.6\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-04 05:00+0000\n"
+"POT-Creation-Date: 2026-11-16 14:22+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -20,76 +20,76 @@ msgid "Your site is running an outdated version of PHP that is no longer support
 msgstr ""
 
 #. translators: %1$s - plugin name, %2$s - opening <a> tag, %3$s - closing <a> tag
-#: inc/class-hustle-admin-page-abstract.php:238
+#: inc/class-hustle-admin-page-abstract.php:237
 msgid "The widget has been removed. %1$s tutorials can still be found in the %2$sTutorials tab%3$s any time."
 msgstr ""
 
-#: inc/class-hustle-admin-page-abstract.php:263, inc/providers/mautic/hustle-mautic-api.php:341, inc/providers/mautic/hustle-mautic-api.php:368
+#: inc/class-hustle-admin-page-abstract.php:262, inc/providers/mautic/hustle-mautic-api.php:341, inc/providers/mautic/hustle-mautic-api.php:368
 msgid "Something went wrong. Please try again"
 msgstr ""
 
-#: inc/class-hustle-admin-page-abstract.php:264
+#: inc/class-hustle-admin-page-abstract.php:263
 msgid "Something went wrong. Please reload this page and try again."
 msgstr ""
 
 #. translators: "Aweber" between "strong" tags
-#: inc/class-hustle-admin-page-abstract.php:266
+#: inc/class-hustle-admin-page-abstract.php:265
 msgid "%s integration successfully migrated to the oAuth 2.0."
 msgstr ""
 
-#: inc/class-hustle-admin-page-abstract.php:266
+#: inc/class-hustle-admin-page-abstract.php:265
 msgid "Aweber"
 msgstr ""
 
-#: inc/class-hustle-admin-page-abstract.php:267
+#: inc/class-hustle-admin-page-abstract.php:266
 msgid "An integration is required on opt-in module."
 msgstr ""
 
-#: inc/class-hustle-admin-page-abstract.php:268
+#: inc/class-hustle-admin-page-abstract.php:267
 msgid "Module successfully deleted."
 msgstr ""
 
-#: inc/class-hustle-admin-page-abstract.php:269
+#: inc/class-hustle-admin-page-abstract.php:268
 msgid "Shortcode copied successfully."
 msgstr ""
 
-#: inc/class-hustle-admin-page-abstract.php:271, views/admin/commons/sui-wizard/status-bar.php:21, views/admin/dashboard/templates/widget-modules.php:52, views/admin/settings/general/dashboard.php:144, views/admin/commons/sui-listing/elements/module.php:111
+#: inc/class-hustle-admin-page-abstract.php:270, views/admin/commons/sui-wizard/status-bar.php:21, views/admin/dashboard/templates/widget-modules.php:52, views/admin/settings/general/dashboard.php:144, views/admin/commons/sui-listing/elements/module.php:111
 msgid "Published"
 msgstr ""
 
-#: inc/class-hustle-admin-page-abstract.php:272, views/admin/commons/sui-wizard/status-bar.php:23, views/admin/dashboard/templates/widget-modules.php:48, views/admin/commons/sui-listing/elements/module.php:107
+#: inc/class-hustle-admin-page-abstract.php:271, views/admin/commons/sui-wizard/status-bar.php:23, views/admin/dashboard/templates/widget-modules.php:48, views/admin/commons/sui-listing/elements/module.php:107
 msgid "Draft"
 msgstr ""
 
-#: inc/class-hustle-admin-page-abstract.php:273, inc/class-hustle-notifications.php:622, inc/class-hustle-notifications.php:929
+#: inc/class-hustle-admin-page-abstract.php:272, inc/class-hustle-notifications.php:622, inc/class-hustle-notifications.php:929
 msgid "Dismiss"
 msgstr ""
 
-#: inc/class-hustle-admin-page-abstract.php:275
+#: inc/class-hustle-admin-page-abstract.php:274
 msgid "There was an issue processing your request. Please reload the page and try again."
 msgstr ""
 
-#: inc/class-hustle-admin-page-abstract.php:636, views/admin/commons/wizard/background-image.php:34, views/admin/commons/sui-wizard/tab-content/image-uploader.php:48
+#: inc/class-hustle-admin-page-abstract.php:673, views/admin/commons/wizard/background-image.php:34, views/admin/commons/sui-wizard/tab-content/image-uploader.php:48
 msgid "Clear"
 msgstr ""
 
-#: inc/class-hustle-admin-page-abstract.php:637
+#: inc/class-hustle-admin-page-abstract.php:674
 msgid "Clear color"
 msgstr ""
 
-#: inc/class-hustle-admin-page-abstract.php:638, views/admin/sshare/appearance/tpl--icons-style.php:14, views/admin/commons/sui-listing/dialogs/import-module.php:148, views/admin/commons/sui-wizard/elements/palette-general.php:234, views/admin/commons/sui-wizard/elements/palette-general.php:312, views/admin/commons/sui-wizard/elements/palette-general.php:396, views/admin/commons/sui-wizard/elements/palette-general.php:440, views/admin/commons/sui-wizard/elements/palette-optin.php:36, views/admin/commons/sui-wizard/elements/palette-optin.php:140, views/admin/commons/sui-wizard/elements/palette-optin.php:189, views/admin/commons/sui-wizard/elements/palette-optin.php:288, views/admin/commons/sui-wizard/elements/palette-optin.php:352, views/admin/commons/sui-wizard/elements/palette-optin.php:436, views/admin/commons/sui-wizard/elements/palette-optin.php:540, views/admin/commons/sui-wizard/elements/palette-optin.php:609, views/admin/commons/sui-wizard/tab-appearance/row-colors/customize-palette.php:72, views/admin/commons/sui-wizard/tab-appearance/rows/layout.php:130, views/admin/commons/sui-wizard/tab-appearance/rows/layout.php:56, views/admin/commons/sui-wizard/tab-appearance/rows/typography.php:39, views/admin/commons/sui-wizard/tab-appearance/row-customize-elements/optin_form/form-fields.php:22
+#: inc/class-hustle-admin-page-abstract.php:675, views/admin/sshare/appearance/tpl--icons-style.php:14, views/admin/commons/sui-listing/dialogs/import-module.php:148, views/admin/commons/sui-wizard/elements/palette-general.php:234, views/admin/commons/sui-wizard/elements/palette-general.php:312, views/admin/commons/sui-wizard/elements/palette-general.php:396, views/admin/commons/sui-wizard/elements/palette-general.php:440, views/admin/commons/sui-wizard/elements/palette-optin.php:36, views/admin/commons/sui-wizard/elements/palette-optin.php:140, views/admin/commons/sui-wizard/elements/palette-optin.php:189, views/admin/commons/sui-wizard/elements/palette-optin.php:288, views/admin/commons/sui-wizard/elements/palette-optin.php:352, views/admin/commons/sui-wizard/elements/palette-optin.php:436, views/admin/commons/sui-wizard/elements/palette-optin.php:540, views/admin/commons/sui-wizard/elements/palette-optin.php:609, views/admin/commons/sui-wizard/tab-appearance/row-colors/customize-palette.php:72, views/admin/commons/sui-wizard/tab-appearance/rows/layout.php:130, views/admin/commons/sui-wizard/tab-appearance/rows/layout.php:56, views/admin/commons/sui-wizard/tab-appearance/rows/typography.php:39, views/admin/commons/sui-wizard/tab-appearance/row-customize-elements/optin_form/form-fields.php:22
 msgid "Default"
 msgstr ""
 
-#: inc/class-hustle-admin-page-abstract.php:639
+#: inc/class-hustle-admin-page-abstract.php:676
 msgid "Select default color"
 msgstr ""
 
-#: inc/class-hustle-admin-page-abstract.php:640
+#: inc/class-hustle-admin-page-abstract.php:677
 msgid "Select Color"
 msgstr ""
 
-#: inc/class-hustle-admin-page-abstract.php:641
+#: inc/class-hustle-admin-page-abstract.php:678
 msgid "Color value"
 msgstr ""
 
@@ -97,47 +97,47 @@ msgstr ""
 msgid "Dashboard"
 msgstr ""
 
-#: inc/class-hustle-dashboard-admin.php:164, inc/hustle-tracking-model.php:874, inc/hustle-tracking-model.php:897, views/admin/commons/sui-listing/elements/module.php:195, views/admin/commons/sui-wizard/tab-emails/submission-behaviour.php:49
+#: inc/class-hustle-dashboard-admin.php:154, inc/hustle-tracking-model.php:874, inc/hustle-tracking-model.php:897, views/admin/commons/sui-listing/elements/module.php:195, views/admin/commons/sui-wizard/tab-emails/submission-behaviour.php:49
 msgid "Never"
 msgstr ""
 
-#: inc/class-hustle-dashboard-admin.php:240, views/admin/settings/tab-metrics.php:31
+#: inc/class-hustle-dashboard-admin.php:230, views/admin/settings/tab-metrics.php:31
 msgid "Average Conversion Rate"
 msgstr ""
 
-#: inc/class-hustle-dashboard-admin.php:241, views/admin/settings/tab-metrics.php:87
+#: inc/class-hustle-dashboard-admin.php:231, views/admin/settings/tab-metrics.php:87
 msgid "Total Conversions"
 msgstr ""
 
-#: inc/class-hustle-dashboard-admin.php:242, views/admin/settings/tab-metrics.php:101
+#: inc/class-hustle-dashboard-admin.php:232, views/admin/settings/tab-metrics.php:101
 msgid "Most Conversions"
 msgstr ""
 
-#: inc/class-hustle-dashboard-admin.php:243, views/admin/settings/tab-metrics.php:45
+#: inc/class-hustle-dashboard-admin.php:233, views/admin/settings/tab-metrics.php:45
 msgid "Today's Conversion"
 msgstr ""
 
-#: inc/class-hustle-dashboard-admin.php:244, views/admin/settings/tab-metrics.php:59
+#: inc/class-hustle-dashboard-admin.php:234, views/admin/settings/tab-metrics.php:59
 msgid "Last 7 Day's Conversion"
 msgstr ""
 
-#: inc/class-hustle-dashboard-admin.php:245
+#: inc/class-hustle-dashboard-admin.php:235
 msgid "Last 1 Month's Conversion"
 msgstr ""
 
-#: inc/class-hustle-dashboard-admin.php:246, views/admin/settings/tab-metrics.php:117
+#: inc/class-hustle-dashboard-admin.php:236, views/admin/settings/tab-metrics.php:117
 msgid "Inactive Modules"
 msgstr ""
 
-#: inc/class-hustle-dashboard-admin.php:247, views/admin/settings/tab-metrics.php:131
+#: inc/class-hustle-dashboard-admin.php:237, views/admin/settings/tab-metrics.php:131
 msgid "Total Modules"
 msgstr ""
 
-#: inc/class-hustle-dashboard-admin.php:282, inc/class-hustle-dashboard-admin.php:318, inc/class-hustle-module-page-abstract.php:816, inc/providers/mailpoet/class-hustle-mailpoet-form-settings.php:391, inc/providers/mailster/class-hustle-mailster-form-settings.php:433, views/admin/integrations-page/summary.php:33, views/admin/commons/sui-wizard/elements/image-fitting.php:35, views/admin/commons/sui-wizard/tab-content/call-to-action.php:137, views/admin/commons/sui-wizard/tab-visibility/conditions.php:1407, views/admin/commons/sui-wizard/tab-appearance/row-typography/advanced/text-decoration.php:12, views/admin/commons/sui-wizard/tab-appearance/row-typography/advanced/text-transform.php:12
+#: inc/class-hustle-dashboard-admin.php:272, inc/class-hustle-dashboard-admin.php:308, inc/class-hustle-module-page-abstract.php:816, inc/providers/mailpoet/class-hustle-mailpoet-form-settings.php:391, inc/providers/mailster/class-hustle-mailster-form-settings.php:433, views/admin/integrations-page/summary.php:33, views/admin/commons/sui-wizard/elements/image-fitting.php:35, views/admin/commons/sui-wizard/tab-content/call-to-action.php:137, views/admin/commons/sui-wizard/tab-visibility/conditions.php:1407, views/admin/commons/sui-wizard/tab-appearance/row-typography/advanced/text-decoration.php:12, views/admin/commons/sui-wizard/tab-appearance/row-typography/advanced/text-transform.php:12
 msgid "None"
 msgstr ""
 
-#: inc/class-hustle-dashboard-admin.php:315
+#: inc/class-hustle-dashboard-admin.php:305
 msgid "Unknown"
 msgstr ""
 
@@ -173,7 +173,7 @@ msgstr ""
 msgid "Roadmap"
 msgstr ""
 
-#: inc/class-hustle-module-admin.php:251, inc/opt-in-utils.php:1402
+#: inc/class-hustle-module-admin.php:251, inc/opt-in-utils.php:1610
 msgid "Hustle"
 msgstr ""
 
@@ -1209,7 +1209,7 @@ msgstr ""
 msgid "Failed"
 msgstr ""
 
-#: inc/hustle-modules-common-admin-ajax.php:1059, inc/opt-in-utils.php:178, inc/opt-in-utils.php:386
+#: inc/hustle-modules-common-admin-ajax.php:1117, inc/opt-in-utils.php:257, inc/opt-in-utils.php:465
 msgid "Invalid request, you are not allowed to make this request"
 msgstr ""
 
@@ -1480,1359 +1480,1359 @@ msgid "Local IP Lookup Table"
 msgstr ""
 
 #. translators: required field name
-#: inc/opt-in-utils.php:441, inc/provider/class-hustle-provider-admin-ajax.php:829
+#: inc/opt-in-utils.php:520, inc/provider/class-hustle-provider-admin-ajax.php:829
 msgid "Field %s is required."
 msgstr ""
 
-#: inc/opt-in-utils.php:655
+#: inc/opt-in-utils.php:863
 msgid "Arabic"
 msgstr ""
 
-#: inc/opt-in-utils.php:656
+#: inc/opt-in-utils.php:864
 msgid "Afrikaans"
 msgstr ""
 
-#: inc/opt-in-utils.php:657
+#: inc/opt-in-utils.php:865
 msgid "Amharic"
 msgstr ""
 
-#: inc/opt-in-utils.php:658
+#: inc/opt-in-utils.php:866
 msgid "Armenian"
 msgstr ""
 
-#: inc/opt-in-utils.php:659
+#: inc/opt-in-utils.php:867
 msgid "Azerbaijani"
 msgstr ""
 
-#: inc/opt-in-utils.php:660
+#: inc/opt-in-utils.php:868
 msgid "Basque"
 msgstr ""
 
-#: inc/opt-in-utils.php:661
+#: inc/opt-in-utils.php:869
 msgid "Bengali"
 msgstr ""
 
-#: inc/opt-in-utils.php:662
+#: inc/opt-in-utils.php:870
 msgid "Bulgarian"
 msgstr ""
 
-#: inc/opt-in-utils.php:663
+#: inc/opt-in-utils.php:871
 msgid "Catalan"
 msgstr ""
 
-#: inc/opt-in-utils.php:664
+#: inc/opt-in-utils.php:872
 msgid "Chinese (Hong Kong)"
 msgstr ""
 
-#: inc/opt-in-utils.php:665
+#: inc/opt-in-utils.php:873
 msgid "Chinese (Simplified)"
 msgstr ""
 
-#: inc/opt-in-utils.php:666
+#: inc/opt-in-utils.php:874
 msgid "Chinese (Traditional)"
 msgstr ""
 
-#: inc/opt-in-utils.php:667
+#: inc/opt-in-utils.php:875
 msgid "Croatian"
 msgstr ""
 
-#: inc/opt-in-utils.php:668
+#: inc/opt-in-utils.php:876
 msgid "Czech"
 msgstr ""
 
-#: inc/opt-in-utils.php:669
+#: inc/opt-in-utils.php:877
 msgid "Danish"
 msgstr ""
 
-#: inc/opt-in-utils.php:670
+#: inc/opt-in-utils.php:878
 msgid "Dutch"
 msgstr ""
 
-#: inc/opt-in-utils.php:671
+#: inc/opt-in-utils.php:879
 msgid "English (UK)"
 msgstr ""
 
-#: inc/opt-in-utils.php:672
+#: inc/opt-in-utils.php:880
 msgid "English (US)"
 msgstr ""
 
-#: inc/opt-in-utils.php:673
+#: inc/opt-in-utils.php:881
 msgid "Estonian"
 msgstr ""
 
-#: inc/opt-in-utils.php:674
+#: inc/opt-in-utils.php:882
 msgid "Filipino"
 msgstr ""
 
-#: inc/opt-in-utils.php:675
+#: inc/opt-in-utils.php:883
 msgid "Finnish"
 msgstr ""
 
-#: inc/opt-in-utils.php:676
+#: inc/opt-in-utils.php:884
 msgid "French"
 msgstr ""
 
-#: inc/opt-in-utils.php:677
+#: inc/opt-in-utils.php:885
 msgid "French (Canadian)"
 msgstr ""
 
-#: inc/opt-in-utils.php:678
+#: inc/opt-in-utils.php:886
 msgid "Galician"
 msgstr ""
 
-#: inc/opt-in-utils.php:679
+#: inc/opt-in-utils.php:887
 msgid "Georgian"
 msgstr ""
 
-#: inc/opt-in-utils.php:680
+#: inc/opt-in-utils.php:888
 msgid "German"
 msgstr ""
 
-#: inc/opt-in-utils.php:681
+#: inc/opt-in-utils.php:889
 msgid "German (Austria)"
 msgstr ""
 
-#: inc/opt-in-utils.php:682
+#: inc/opt-in-utils.php:890
 msgid "German (Switzerland)"
 msgstr ""
 
-#: inc/opt-in-utils.php:683
+#: inc/opt-in-utils.php:891
 msgid "Greek"
 msgstr ""
 
-#: inc/opt-in-utils.php:684
+#: inc/opt-in-utils.php:892
 msgid "Gujarati"
 msgstr ""
 
-#: inc/opt-in-utils.php:685
+#: inc/opt-in-utils.php:893
 msgid "Hebrew"
 msgstr ""
 
-#: inc/opt-in-utils.php:686
+#: inc/opt-in-utils.php:894
 msgid "Hindi"
 msgstr ""
 
-#: inc/opt-in-utils.php:687
+#: inc/opt-in-utils.php:895
 msgid "Hungarain"
 msgstr ""
 
-#: inc/opt-in-utils.php:688
+#: inc/opt-in-utils.php:896
 msgid "Icelandic"
 msgstr ""
 
-#: inc/opt-in-utils.php:689
+#: inc/opt-in-utils.php:897
 msgid "Indonesian"
 msgstr ""
 
-#: inc/opt-in-utils.php:690
+#: inc/opt-in-utils.php:898
 msgid "Italian"
 msgstr ""
 
-#: inc/opt-in-utils.php:691
+#: inc/opt-in-utils.php:899
 msgid "Japanese"
 msgstr ""
 
-#: inc/opt-in-utils.php:692
+#: inc/opt-in-utils.php:900
 msgid "Kannada"
 msgstr ""
 
-#: inc/opt-in-utils.php:693
+#: inc/opt-in-utils.php:901
 msgid "Korean"
 msgstr ""
 
-#: inc/opt-in-utils.php:694
+#: inc/opt-in-utils.php:902
 msgid "Laothian"
 msgstr ""
 
-#: inc/opt-in-utils.php:695
+#: inc/opt-in-utils.php:903
 msgid "Latvian"
 msgstr ""
 
-#: inc/opt-in-utils.php:696
+#: inc/opt-in-utils.php:904
 msgid "Lithuanian"
 msgstr ""
 
-#: inc/opt-in-utils.php:697
+#: inc/opt-in-utils.php:905
 msgid "Malay"
 msgstr ""
 
-#: inc/opt-in-utils.php:698
+#: inc/opt-in-utils.php:906
 msgid "Malayalam"
 msgstr ""
 
-#: inc/opt-in-utils.php:699
+#: inc/opt-in-utils.php:907
 msgid "Marathi"
 msgstr ""
 
-#: inc/opt-in-utils.php:700
+#: inc/opt-in-utils.php:908
 msgid "Mongolian"
 msgstr ""
 
-#: inc/opt-in-utils.php:701
+#: inc/opt-in-utils.php:909
 msgid "Norwegian"
 msgstr ""
 
-#: inc/opt-in-utils.php:702
+#: inc/opt-in-utils.php:910
 msgid "Persian"
 msgstr ""
 
-#: inc/opt-in-utils.php:703
+#: inc/opt-in-utils.php:911
 msgid "Polish"
 msgstr ""
 
-#: inc/opt-in-utils.php:704
+#: inc/opt-in-utils.php:912
 msgid "Portuguese"
 msgstr ""
 
-#: inc/opt-in-utils.php:705
+#: inc/opt-in-utils.php:913
 msgid "Portuguese (Brazil)"
 msgstr ""
 
-#: inc/opt-in-utils.php:706
+#: inc/opt-in-utils.php:914
 msgid "Portuguese (Portugal)"
 msgstr ""
 
-#: inc/opt-in-utils.php:707
+#: inc/opt-in-utils.php:915
 msgid "Romanian"
 msgstr ""
 
-#: inc/opt-in-utils.php:708
+#: inc/opt-in-utils.php:916
 msgid "Russian"
 msgstr ""
 
-#: inc/opt-in-utils.php:709
+#: inc/opt-in-utils.php:917
 msgid "Serbian"
 msgstr ""
 
-#: inc/opt-in-utils.php:710
+#: inc/opt-in-utils.php:918
 msgid "Sinhalese"
 msgstr ""
 
-#: inc/opt-in-utils.php:711
+#: inc/opt-in-utils.php:919
 msgid "Slovak"
 msgstr ""
 
-#: inc/opt-in-utils.php:712
+#: inc/opt-in-utils.php:920
 msgid "Slovenian"
 msgstr ""
 
-#: inc/opt-in-utils.php:713
+#: inc/opt-in-utils.php:921
 msgid "Spanish"
 msgstr ""
 
-#: inc/opt-in-utils.php:714
+#: inc/opt-in-utils.php:922
 msgid "Spanish (Latin America)"
 msgstr ""
 
-#: inc/opt-in-utils.php:715
+#: inc/opt-in-utils.php:923
 msgid "Swahili"
 msgstr ""
 
-#: inc/opt-in-utils.php:716
+#: inc/opt-in-utils.php:924
 msgid "Swedish"
 msgstr ""
 
-#: inc/opt-in-utils.php:717
+#: inc/opt-in-utils.php:925
 msgid "Tamil"
 msgstr ""
 
-#: inc/opt-in-utils.php:718
+#: inc/opt-in-utils.php:926
 msgid "Telugu"
 msgstr ""
 
-#: inc/opt-in-utils.php:719
+#: inc/opt-in-utils.php:927
 msgid "Thai"
 msgstr ""
 
-#: inc/opt-in-utils.php:720
+#: inc/opt-in-utils.php:928
 msgid "Turkish"
 msgstr ""
 
-#: inc/opt-in-utils.php:721
+#: inc/opt-in-utils.php:929
 msgid "Ukrainian"
 msgstr ""
 
-#: inc/opt-in-utils.php:722
+#: inc/opt-in-utils.php:930
 msgid "Urdu"
 msgstr ""
 
-#: inc/opt-in-utils.php:723
+#: inc/opt-in-utils.php:931
 msgid "Vietnamese"
 msgstr ""
 
-#: inc/opt-in-utils.php:724
+#: inc/opt-in-utils.php:932
 msgid "Zulu"
 msgstr ""
 
-#: inc/opt-in-utils.php:858, views/admin/sshare/wizard.php:21
+#: inc/opt-in-utils.php:1066, views/admin/sshare/wizard.php:21
 msgid "social shares"
 msgstr ""
 
-#: inc/opt-in-utils.php:856
+#: inc/opt-in-utils.php:1064
 msgid "social sharing"
 msgstr ""
 
-#: inc/opt-in-utils.php:852, views/admin/embedded/dashboard.php:14, views/admin/embedded/wizard.php:22
+#: inc/opt-in-utils.php:1060, views/admin/embedded/dashboard.php:14, views/admin/embedded/wizard.php:22
 msgid "embeds"
 msgstr ""
 
-#: inc/opt-in-utils.php:850, views/admin/embedded/dashboard.php:13, views/admin/embedded/wizard.php:21
+#: inc/opt-in-utils.php:1058, views/admin/embedded/dashboard.php:13, views/admin/embedded/wizard.php:21
 msgid "embed"
 msgstr ""
 
-#: inc/opt-in-utils.php:846
+#: inc/opt-in-utils.php:1054
 msgid "slide-ins"
 msgstr ""
 
-#: inc/opt-in-utils.php:844, views/admin/slidein/dashboard.php:13, views/admin/slidein/dashboard.php:14, views/admin/slidein/wizard.php:21, views/admin/slidein/wizard.php:22
+#: inc/opt-in-utils.php:1052, views/admin/slidein/dashboard.php:13, views/admin/slidein/dashboard.php:14, views/admin/slidein/wizard.php:21, views/admin/slidein/wizard.php:22
 msgid "slide-in"
 msgstr ""
 
-#: inc/opt-in-utils.php:840, views/admin/popup/dashboard.php:14, views/admin/popup/wizard.php:22
+#: inc/opt-in-utils.php:1048, views/admin/popup/dashboard.php:14, views/admin/popup/wizard.php:22
 msgid "pop-ups"
 msgstr ""
 
-#: inc/opt-in-utils.php:838, views/admin/popup/dashboard.php:13, views/admin/popup/wizard.php:21
+#: inc/opt-in-utils.php:1046, views/admin/popup/dashboard.php:13, views/admin/popup/wizard.php:21
 msgid "pop-up"
 msgstr ""
 
-#: inc/opt-in-utils.php:946
+#: inc/opt-in-utils.php:1154
 msgid "Site URL"
 msgstr ""
 
-#: inc/opt-in-utils.php:947
+#: inc/opt-in-utils.php:1155
 msgid "Site name"
 msgstr ""
 
-#: inc/opt-in-utils.php:948
+#: inc/opt-in-utils.php:1156
 msgid "Post/page URL"
 msgstr ""
 
-#: inc/opt-in-utils.php:949
+#: inc/opt-in-utils.php:1157
 msgid "Post/page title"
 msgstr ""
 
-#: inc/opt-in-utils.php:1025
+#: inc/opt-in-utils.php:1233
 msgid "Chrome"
 msgstr ""
 
-#: inc/opt-in-utils.php:1026
+#: inc/opt-in-utils.php:1234
 msgid "Firefox"
 msgstr ""
 
-#: inc/opt-in-utils.php:1027
+#: inc/opt-in-utils.php:1235
 msgid "Safari"
 msgstr ""
 
-#: inc/opt-in-utils.php:1028
+#: inc/opt-in-utils.php:1236
 msgid "Edge"
 msgstr ""
 
-#: inc/opt-in-utils.php:1029
+#: inc/opt-in-utils.php:1237
 msgid "Internet Explorer"
 msgstr ""
 
-#: inc/opt-in-utils.php:1030
+#: inc/opt-in-utils.php:1238
 msgid "Opera"
 msgstr ""
 
-#: inc/opt-in-utils.php:1051
+#: inc/opt-in-utils.php:1259
 msgid "Australia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1052
+#: inc/opt-in-utils.php:1260
 msgid "Afghanistan"
 msgstr ""
 
-#: inc/opt-in-utils.php:1053
+#: inc/opt-in-utils.php:1261
 msgid "Albania"
 msgstr ""
 
-#: inc/opt-in-utils.php:1054
+#: inc/opt-in-utils.php:1262
 msgid "Algeria"
 msgstr ""
 
-#: inc/opt-in-utils.php:1055
+#: inc/opt-in-utils.php:1263
 msgid "American Samoa"
 msgstr ""
 
-#: inc/opt-in-utils.php:1056
+#: inc/opt-in-utils.php:1264
 msgid "Andorra"
 msgstr ""
 
-#: inc/opt-in-utils.php:1057
+#: inc/opt-in-utils.php:1265
 msgid "Angola"
 msgstr ""
 
-#: inc/opt-in-utils.php:1058
+#: inc/opt-in-utils.php:1266
 msgid "Anguilla"
 msgstr ""
 
-#: inc/opt-in-utils.php:1059
+#: inc/opt-in-utils.php:1267
 msgid "Antarctica"
 msgstr ""
 
-#: inc/opt-in-utils.php:1060
+#: inc/opt-in-utils.php:1268
 msgid "Antigua and Barbuda"
 msgstr ""
 
-#: inc/opt-in-utils.php:1061
+#: inc/opt-in-utils.php:1269
 msgid "Argentina"
 msgstr ""
 
-#: inc/opt-in-utils.php:1062
+#: inc/opt-in-utils.php:1270
 msgid "Armenia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1063
+#: inc/opt-in-utils.php:1271
 msgid "Aruba"
 msgstr ""
 
-#: inc/opt-in-utils.php:1064
+#: inc/opt-in-utils.php:1272
 msgid "Austria"
 msgstr ""
 
-#: inc/opt-in-utils.php:1065
+#: inc/opt-in-utils.php:1273
 msgid "Azerbaijan"
 msgstr ""
 
-#: inc/opt-in-utils.php:1066
+#: inc/opt-in-utils.php:1274
 msgid "Bahamas"
 msgstr ""
 
-#: inc/opt-in-utils.php:1067
+#: inc/opt-in-utils.php:1275
 msgid "Bahrain"
 msgstr ""
 
-#: inc/opt-in-utils.php:1068
+#: inc/opt-in-utils.php:1276
 msgid "Bangladesh"
 msgstr ""
 
-#: inc/opt-in-utils.php:1069
+#: inc/opt-in-utils.php:1277
 msgid "Barbados"
 msgstr ""
 
-#: inc/opt-in-utils.php:1070
+#: inc/opt-in-utils.php:1278
 msgid "Belarus"
 msgstr ""
 
-#: inc/opt-in-utils.php:1071
+#: inc/opt-in-utils.php:1279
 msgid "Belgium"
 msgstr ""
 
-#: inc/opt-in-utils.php:1072
+#: inc/opt-in-utils.php:1280
 msgid "Belize"
 msgstr ""
 
-#: inc/opt-in-utils.php:1073
+#: inc/opt-in-utils.php:1281
 msgid "Benin"
 msgstr ""
 
-#: inc/opt-in-utils.php:1074
+#: inc/opt-in-utils.php:1282
 msgid "Bermuda"
 msgstr ""
 
-#: inc/opt-in-utils.php:1075
+#: inc/opt-in-utils.php:1283
 msgid "Bhutan"
 msgstr ""
 
-#: inc/opt-in-utils.php:1076
+#: inc/opt-in-utils.php:1284
 msgid "Bolivia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1077
+#: inc/opt-in-utils.php:1285
 msgid "Bosnia and Herzegovina"
 msgstr ""
 
-#: inc/opt-in-utils.php:1078
+#: inc/opt-in-utils.php:1286
 msgid "Botswana"
 msgstr ""
 
-#: inc/opt-in-utils.php:1079
+#: inc/opt-in-utils.php:1287
 msgid "Bouvet Island"
 msgstr ""
 
-#: inc/opt-in-utils.php:1080
+#: inc/opt-in-utils.php:1288
 msgid "Brazil"
 msgstr ""
 
-#: inc/opt-in-utils.php:1081
+#: inc/opt-in-utils.php:1289
 msgid "British Indian Ocean Territory"
 msgstr ""
 
-#: inc/opt-in-utils.php:1082
+#: inc/opt-in-utils.php:1290
 msgid "Brunei"
 msgstr ""
 
-#: inc/opt-in-utils.php:1083
+#: inc/opt-in-utils.php:1291
 msgid "Bulgaria"
 msgstr ""
 
-#: inc/opt-in-utils.php:1084
+#: inc/opt-in-utils.php:1292
 msgid "Burkina Faso"
 msgstr ""
 
-#: inc/opt-in-utils.php:1085
+#: inc/opt-in-utils.php:1293
 msgid "Burundi"
 msgstr ""
 
-#: inc/opt-in-utils.php:1086
+#: inc/opt-in-utils.php:1294
 msgid "Cambodia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1087
+#: inc/opt-in-utils.php:1295
 msgid "Cameroon"
 msgstr ""
 
-#: inc/opt-in-utils.php:1088
+#: inc/opt-in-utils.php:1296
 msgid "Canada"
 msgstr ""
 
-#: inc/opt-in-utils.php:1089
+#: inc/opt-in-utils.php:1297
 msgid "Cape Verde"
 msgstr ""
 
-#: inc/opt-in-utils.php:1090
+#: inc/opt-in-utils.php:1298
 msgid "Cayman Islands"
 msgstr ""
 
-#: inc/opt-in-utils.php:1091
+#: inc/opt-in-utils.php:1299
 msgid "Central African Republic"
 msgstr ""
 
-#: inc/opt-in-utils.php:1092
+#: inc/opt-in-utils.php:1300
 msgid "Chad"
 msgstr ""
 
-#: inc/opt-in-utils.php:1093
+#: inc/opt-in-utils.php:1301
 msgid "Chile"
 msgstr ""
 
-#: inc/opt-in-utils.php:1094
+#: inc/opt-in-utils.php:1302
 msgid "China, People's Republic of"
 msgstr ""
 
-#: inc/opt-in-utils.php:1095
+#: inc/opt-in-utils.php:1303
 msgid "Christmas Island"
 msgstr ""
 
-#: inc/opt-in-utils.php:1096
+#: inc/opt-in-utils.php:1304
 msgid "Cocos Islands"
 msgstr ""
 
-#: inc/opt-in-utils.php:1097
+#: inc/opt-in-utils.php:1305
 msgid "Colombia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1098
+#: inc/opt-in-utils.php:1306
 msgid "Comoros"
 msgstr ""
 
-#: inc/opt-in-utils.php:1099
+#: inc/opt-in-utils.php:1307
 msgid "Congo, Democratic Republic of the"
 msgstr ""
 
-#: inc/opt-in-utils.php:1100
+#: inc/opt-in-utils.php:1308
 msgid "Congo, Republic of the"
 msgstr ""
 
-#: inc/opt-in-utils.php:1101
+#: inc/opt-in-utils.php:1309
 msgid "Cook Islands"
 msgstr ""
 
-#: inc/opt-in-utils.php:1102
+#: inc/opt-in-utils.php:1310
 msgid "Costa Rica"
 msgstr ""
 
-#: inc/opt-in-utils.php:1103
+#: inc/opt-in-utils.php:1311
 msgid "Côte d'Ivoire"
 msgstr ""
 
-#: inc/opt-in-utils.php:1104
+#: inc/opt-in-utils.php:1312
 msgid "Croatia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1105
+#: inc/opt-in-utils.php:1313
 msgid "Cuba"
 msgstr ""
 
-#: inc/opt-in-utils.php:1106
+#: inc/opt-in-utils.php:1314
 msgid "Curaçao"
 msgstr ""
 
-#: inc/opt-in-utils.php:1107
+#: inc/opt-in-utils.php:1315
 msgid "Cyprus"
 msgstr ""
 
-#: inc/opt-in-utils.php:1108
+#: inc/opt-in-utils.php:1316
 msgid "Czech Republic"
 msgstr ""
 
-#: inc/opt-in-utils.php:1109
+#: inc/opt-in-utils.php:1317
 msgid "Denmark"
 msgstr ""
 
-#: inc/opt-in-utils.php:1110
+#: inc/opt-in-utils.php:1318
 msgid "Djibouti"
 msgstr ""
 
-#: inc/opt-in-utils.php:1111
+#: inc/opt-in-utils.php:1319
 msgid "Dominica"
 msgstr ""
 
-#: inc/opt-in-utils.php:1112
+#: inc/opt-in-utils.php:1320
 msgid "Dominican Republic"
 msgstr ""
 
-#: inc/opt-in-utils.php:1113
+#: inc/opt-in-utils.php:1321
 msgid "East Timor"
 msgstr ""
 
-#: inc/opt-in-utils.php:1114
+#: inc/opt-in-utils.php:1322
 msgid "Ecuador"
 msgstr ""
 
-#: inc/opt-in-utils.php:1115
+#: inc/opt-in-utils.php:1323
 msgid "Egypt"
 msgstr ""
 
-#: inc/opt-in-utils.php:1116
+#: inc/opt-in-utils.php:1324
 msgid "El Salvador"
 msgstr ""
 
-#: inc/opt-in-utils.php:1117
+#: inc/opt-in-utils.php:1325
 msgid "Equatorial Guinea"
 msgstr ""
 
-#: inc/opt-in-utils.php:1118
+#: inc/opt-in-utils.php:1326
 msgid "Eritrea"
 msgstr ""
 
-#: inc/opt-in-utils.php:1119
+#: inc/opt-in-utils.php:1327
 msgid "Estonia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1120
+#: inc/opt-in-utils.php:1328
 msgid "Ethiopia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1121
+#: inc/opt-in-utils.php:1329
 msgid "Falkland Islands"
 msgstr ""
 
-#: inc/opt-in-utils.php:1122
+#: inc/opt-in-utils.php:1330
 msgid "Faroe Islands"
 msgstr ""
 
-#: inc/opt-in-utils.php:1123
+#: inc/opt-in-utils.php:1331
 msgid "Fiji"
 msgstr ""
 
-#: inc/opt-in-utils.php:1124
+#: inc/opt-in-utils.php:1332
 msgid "Finland"
 msgstr ""
 
-#: inc/opt-in-utils.php:1125
+#: inc/opt-in-utils.php:1333
 msgid "France"
 msgstr ""
 
-#: inc/opt-in-utils.php:1126
+#: inc/opt-in-utils.php:1334
 msgid "France, Metropolitan"
 msgstr ""
 
-#: inc/opt-in-utils.php:1127
+#: inc/opt-in-utils.php:1335
 msgid "French Guiana"
 msgstr ""
 
-#: inc/opt-in-utils.php:1128
+#: inc/opt-in-utils.php:1336
 msgid "French Polynesia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1129
+#: inc/opt-in-utils.php:1337
 msgid "French South Territories"
 msgstr ""
 
-#: inc/opt-in-utils.php:1130
+#: inc/opt-in-utils.php:1338
 msgid "Gabon"
 msgstr ""
 
-#: inc/opt-in-utils.php:1131
+#: inc/opt-in-utils.php:1339
 msgid "Gambia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1132
+#: inc/opt-in-utils.php:1340
 msgid "Georgia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1133
+#: inc/opt-in-utils.php:1341
 msgid "Germany"
 msgstr ""
 
-#: inc/opt-in-utils.php:1134
+#: inc/opt-in-utils.php:1342
 msgid "Ghana"
 msgstr ""
 
-#: inc/opt-in-utils.php:1135
+#: inc/opt-in-utils.php:1343
 msgid "Gibraltar"
 msgstr ""
 
-#: inc/opt-in-utils.php:1136
+#: inc/opt-in-utils.php:1344
 msgid "Greece"
 msgstr ""
 
-#: inc/opt-in-utils.php:1137
+#: inc/opt-in-utils.php:1345
 msgid "Greenland"
 msgstr ""
 
-#: inc/opt-in-utils.php:1138
+#: inc/opt-in-utils.php:1346
 msgid "Grenada"
 msgstr ""
 
-#: inc/opt-in-utils.php:1139
+#: inc/opt-in-utils.php:1347
 msgid "Guadeloupe"
 msgstr ""
 
-#: inc/opt-in-utils.php:1140
+#: inc/opt-in-utils.php:1348
 msgid "Guam"
 msgstr ""
 
-#: inc/opt-in-utils.php:1141
+#: inc/opt-in-utils.php:1349
 msgid "Guatemala"
 msgstr ""
 
-#: inc/opt-in-utils.php:1142
+#: inc/opt-in-utils.php:1350
 msgid "Guinea"
 msgstr ""
 
-#: inc/opt-in-utils.php:1143
+#: inc/opt-in-utils.php:1351
 msgid "Guinea-Bissau"
 msgstr ""
 
-#: inc/opt-in-utils.php:1144
+#: inc/opt-in-utils.php:1352
 msgid "Guyana"
 msgstr ""
 
-#: inc/opt-in-utils.php:1145
+#: inc/opt-in-utils.php:1353
 msgid "Haiti"
 msgstr ""
 
-#: inc/opt-in-utils.php:1146
+#: inc/opt-in-utils.php:1354
 msgid "Heard Island And Mcdonald Island"
 msgstr ""
 
-#: inc/opt-in-utils.php:1147
+#: inc/opt-in-utils.php:1355
 msgid "Honduras"
 msgstr ""
 
-#: inc/opt-in-utils.php:1148
+#: inc/opt-in-utils.php:1356
 msgid "Hong Kong"
 msgstr ""
 
-#: inc/opt-in-utils.php:1149
+#: inc/opt-in-utils.php:1357
 msgid "Hungary"
 msgstr ""
 
-#: inc/opt-in-utils.php:1150
+#: inc/opt-in-utils.php:1358
 msgid "Iceland"
 msgstr ""
 
-#: inc/opt-in-utils.php:1151
+#: inc/opt-in-utils.php:1359
 msgid "India"
 msgstr ""
 
-#: inc/opt-in-utils.php:1152
+#: inc/opt-in-utils.php:1360
 msgid "Indonesia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1153
+#: inc/opt-in-utils.php:1361
 msgid "Iran"
 msgstr ""
 
-#: inc/opt-in-utils.php:1154
+#: inc/opt-in-utils.php:1362
 msgid "Iraq"
 msgstr ""
 
-#: inc/opt-in-utils.php:1155
+#: inc/opt-in-utils.php:1363
 msgid "Ireland"
 msgstr ""
 
-#: inc/opt-in-utils.php:1156
+#: inc/opt-in-utils.php:1364
 msgid "Israel"
 msgstr ""
 
-#: inc/opt-in-utils.php:1157
+#: inc/opt-in-utils.php:1365
 msgid "Italy"
 msgstr ""
 
-#: inc/opt-in-utils.php:1158
+#: inc/opt-in-utils.php:1366
 msgid "Jamaica"
 msgstr ""
 
-#: inc/opt-in-utils.php:1159
+#: inc/opt-in-utils.php:1367
 msgid "Japan"
 msgstr ""
 
-#: inc/opt-in-utils.php:1160
+#: inc/opt-in-utils.php:1368
 msgid "Johnston Island"
 msgstr ""
 
-#: inc/opt-in-utils.php:1161
+#: inc/opt-in-utils.php:1369
 msgid "Jordan"
 msgstr ""
 
-#: inc/opt-in-utils.php:1162
+#: inc/opt-in-utils.php:1370
 msgid "Kazakhstan"
 msgstr ""
 
-#: inc/opt-in-utils.php:1163
+#: inc/opt-in-utils.php:1371
 msgid "Kenya"
 msgstr ""
 
-#: inc/opt-in-utils.php:1164
+#: inc/opt-in-utils.php:1372
 msgid "Kosovo"
 msgstr ""
 
-#: inc/opt-in-utils.php:1165
+#: inc/opt-in-utils.php:1373
 msgid "Kiribati"
 msgstr ""
 
-#: inc/opt-in-utils.php:1166
+#: inc/opt-in-utils.php:1374
 msgid "Korea, Democratic People's Republic of"
 msgstr ""
 
-#: inc/opt-in-utils.php:1167
+#: inc/opt-in-utils.php:1375
 msgid "Korea, Republic of"
 msgstr ""
 
-#: inc/opt-in-utils.php:1168
+#: inc/opt-in-utils.php:1376
 msgid "Kuwait"
 msgstr ""
 
-#: inc/opt-in-utils.php:1169
+#: inc/opt-in-utils.php:1377
 msgid "Kyrgyzstan"
 msgstr ""
 
-#: inc/opt-in-utils.php:1170
+#: inc/opt-in-utils.php:1378
 msgid "Lao People's Democratic Republic"
 msgstr ""
 
-#: inc/opt-in-utils.php:1171
+#: inc/opt-in-utils.php:1379
 msgid "Latvia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1172
+#: inc/opt-in-utils.php:1380
 msgid "Lebanon"
 msgstr ""
 
-#: inc/opt-in-utils.php:1173
+#: inc/opt-in-utils.php:1381
 msgid "Lesotho"
 msgstr ""
 
-#: inc/opt-in-utils.php:1174
+#: inc/opt-in-utils.php:1382
 msgid "Liberia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1175
+#: inc/opt-in-utils.php:1383
 msgid "Libya"
 msgstr ""
 
-#: inc/opt-in-utils.php:1176
+#: inc/opt-in-utils.php:1384
 msgid "Liechtenstein"
 msgstr ""
 
-#: inc/opt-in-utils.php:1177
+#: inc/opt-in-utils.php:1385
 msgid "Lithuania"
 msgstr ""
 
-#: inc/opt-in-utils.php:1178
+#: inc/opt-in-utils.php:1386
 msgid "Luxembourg"
 msgstr ""
 
-#: inc/opt-in-utils.php:1179
+#: inc/opt-in-utils.php:1387
 msgid "Macau"
 msgstr ""
 
-#: inc/opt-in-utils.php:1180
+#: inc/opt-in-utils.php:1388
 msgid "Macedonia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1181
+#: inc/opt-in-utils.php:1389
 msgid "Madagascar"
 msgstr ""
 
-#: inc/opt-in-utils.php:1182
+#: inc/opt-in-utils.php:1390
 msgid "Malawi"
 msgstr ""
 
-#: inc/opt-in-utils.php:1183
+#: inc/opt-in-utils.php:1391
 msgid "Malaysia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1184
+#: inc/opt-in-utils.php:1392
 msgid "Maldives"
 msgstr ""
 
-#: inc/opt-in-utils.php:1185
+#: inc/opt-in-utils.php:1393
 msgid "Mali"
 msgstr ""
 
-#: inc/opt-in-utils.php:1186
+#: inc/opt-in-utils.php:1394
 msgid "Malta"
 msgstr ""
 
-#: inc/opt-in-utils.php:1187
+#: inc/opt-in-utils.php:1395
 msgid "Marshall Islands"
 msgstr ""
 
-#: inc/opt-in-utils.php:1188
+#: inc/opt-in-utils.php:1396
 msgid "Martinique"
 msgstr ""
 
-#: inc/opt-in-utils.php:1189
+#: inc/opt-in-utils.php:1397
 msgid "Mauritania"
 msgstr ""
 
-#: inc/opt-in-utils.php:1190
+#: inc/opt-in-utils.php:1398
 msgid "Mauritius"
 msgstr ""
 
-#: inc/opt-in-utils.php:1191
+#: inc/opt-in-utils.php:1399
 msgid "Mayotte"
 msgstr ""
 
-#: inc/opt-in-utils.php:1192
+#: inc/opt-in-utils.php:1400
 msgid "Mexico"
 msgstr ""
 
-#: inc/opt-in-utils.php:1193
+#: inc/opt-in-utils.php:1401
 msgid "Micronesia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1194
+#: inc/opt-in-utils.php:1402
 msgid "Moldova"
 msgstr ""
 
-#: inc/opt-in-utils.php:1195
+#: inc/opt-in-utils.php:1403
 msgid "Monaco"
 msgstr ""
 
-#: inc/opt-in-utils.php:1196
+#: inc/opt-in-utils.php:1404
 msgid "Mongolia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1197
+#: inc/opt-in-utils.php:1405
 msgid "Montenegro"
 msgstr ""
 
-#: inc/opt-in-utils.php:1198
+#: inc/opt-in-utils.php:1406
 msgid "Montserrat"
 msgstr ""
 
-#: inc/opt-in-utils.php:1199
+#: inc/opt-in-utils.php:1407
 msgid "Morocco"
 msgstr ""
 
-#: inc/opt-in-utils.php:1200
+#: inc/opt-in-utils.php:1408
 msgid "Mozambique"
 msgstr ""
 
-#: inc/opt-in-utils.php:1201
+#: inc/opt-in-utils.php:1409
 msgid "Myanmar"
 msgstr ""
 
-#: inc/opt-in-utils.php:1202
+#: inc/opt-in-utils.php:1410
 msgid "Namibia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1203
+#: inc/opt-in-utils.php:1411
 msgid "Nauru"
 msgstr ""
 
-#: inc/opt-in-utils.php:1204
+#: inc/opt-in-utils.php:1412
 msgid "Nepal"
 msgstr ""
 
-#: inc/opt-in-utils.php:1205
+#: inc/opt-in-utils.php:1413
 msgid "Netherlands"
 msgstr ""
 
-#: inc/opt-in-utils.php:1206
+#: inc/opt-in-utils.php:1414
 msgid "Netherlands Antilles"
 msgstr ""
 
-#: inc/opt-in-utils.php:1207
+#: inc/opt-in-utils.php:1415
 msgid "New Caledonia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1208
+#: inc/opt-in-utils.php:1416
 msgid "New Zealand"
 msgstr ""
 
-#: inc/opt-in-utils.php:1209
+#: inc/opt-in-utils.php:1417
 msgid "Nicaragua"
 msgstr ""
 
-#: inc/opt-in-utils.php:1210
+#: inc/opt-in-utils.php:1418
 msgid "Niger"
 msgstr ""
 
-#: inc/opt-in-utils.php:1211
+#: inc/opt-in-utils.php:1419
 msgid "Nigeria"
 msgstr ""
 
-#: inc/opt-in-utils.php:1212
+#: inc/opt-in-utils.php:1420
 msgid "Niue"
 msgstr ""
 
-#: inc/opt-in-utils.php:1213
+#: inc/opt-in-utils.php:1421
 msgid "Norfolk Island"
 msgstr ""
 
-#: inc/opt-in-utils.php:1214
+#: inc/opt-in-utils.php:1422
 msgid "Northern Mariana Islands"
 msgstr ""
 
-#: inc/opt-in-utils.php:1215
+#: inc/opt-in-utils.php:1423
 msgid "Mariana Islands, Northern"
 msgstr ""
 
-#: inc/opt-in-utils.php:1216
+#: inc/opt-in-utils.php:1424
 msgid "Norway"
 msgstr ""
 
-#: inc/opt-in-utils.php:1217
+#: inc/opt-in-utils.php:1425
 msgid "Oman"
 msgstr ""
 
-#: inc/opt-in-utils.php:1218
+#: inc/opt-in-utils.php:1426
 msgid "Pakistan"
 msgstr ""
 
-#: inc/opt-in-utils.php:1219
+#: inc/opt-in-utils.php:1427
 msgid "Palau"
 msgstr ""
 
-#: inc/opt-in-utils.php:1220
+#: inc/opt-in-utils.php:1428
 msgid "Palestine, State of"
 msgstr ""
 
-#: inc/opt-in-utils.php:1221
+#: inc/opt-in-utils.php:1429
 msgid "Panama"
 msgstr ""
 
-#: inc/opt-in-utils.php:1222
+#: inc/opt-in-utils.php:1430
 msgid "Papua New Guinea"
 msgstr ""
 
-#: inc/opt-in-utils.php:1223
+#: inc/opt-in-utils.php:1431
 msgid "Paraguay"
 msgstr ""
 
-#: inc/opt-in-utils.php:1224
+#: inc/opt-in-utils.php:1432
 msgid "Peru"
 msgstr ""
 
-#: inc/opt-in-utils.php:1225
+#: inc/opt-in-utils.php:1433
 msgid "Philippines"
 msgstr ""
 
-#: inc/opt-in-utils.php:1226
+#: inc/opt-in-utils.php:1434
 msgid "Pitcairn Islands"
 msgstr ""
 
-#: inc/opt-in-utils.php:1227
+#: inc/opt-in-utils.php:1435
 msgid "Poland"
 msgstr ""
 
-#: inc/opt-in-utils.php:1228
+#: inc/opt-in-utils.php:1436
 msgid "Portugal"
 msgstr ""
 
-#: inc/opt-in-utils.php:1229
+#: inc/opt-in-utils.php:1437
 msgid "Puerto Rico"
 msgstr ""
 
-#: inc/opt-in-utils.php:1230
+#: inc/opt-in-utils.php:1438
 msgid "Qatar"
 msgstr ""
 
-#: inc/opt-in-utils.php:1231
+#: inc/opt-in-utils.php:1439
 msgid "Réunion"
 msgstr ""
 
-#: inc/opt-in-utils.php:1232
+#: inc/opt-in-utils.php:1440
 msgid "Romania"
 msgstr ""
 
-#: inc/opt-in-utils.php:1233
+#: inc/opt-in-utils.php:1441
 msgid "Russia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1234
+#: inc/opt-in-utils.php:1442
 msgid "Rwanda"
 msgstr ""
 
-#: inc/opt-in-utils.php:1235
+#: inc/opt-in-utils.php:1443
 msgid "Saint Helena"
 msgstr ""
 
-#: inc/opt-in-utils.php:1236
+#: inc/opt-in-utils.php:1444
 msgid "Saint Kitts and Nevis"
 msgstr ""
 
-#: inc/opt-in-utils.php:1237
+#: inc/opt-in-utils.php:1445
 msgid "Saint Lucia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1238
+#: inc/opt-in-utils.php:1446
 msgid "Saint Pierre and Miquelon"
 msgstr ""
 
-#: inc/opt-in-utils.php:1239
+#: inc/opt-in-utils.php:1447
 msgid "Saint Vincent and the Grenadines"
 msgstr ""
 
-#: inc/opt-in-utils.php:1240
+#: inc/opt-in-utils.php:1448
 msgid "Samoa"
 msgstr ""
 
-#: inc/opt-in-utils.php:1241
+#: inc/opt-in-utils.php:1449
 msgid "San Marino"
 msgstr ""
 
-#: inc/opt-in-utils.php:1242
+#: inc/opt-in-utils.php:1450
 msgid "Sao Tome and Principe"
 msgstr ""
 
-#: inc/opt-in-utils.php:1243
+#: inc/opt-in-utils.php:1451
 msgid "Saudi Arabia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1244
+#: inc/opt-in-utils.php:1452
 msgid "Senegal"
 msgstr ""
 
-#: inc/opt-in-utils.php:1245
+#: inc/opt-in-utils.php:1453
 msgid "Serbia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1246
+#: inc/opt-in-utils.php:1454
 msgid "Seychelles"
 msgstr ""
 
-#: inc/opt-in-utils.php:1247
+#: inc/opt-in-utils.php:1455
 msgid "Sierra Leone"
 msgstr ""
 
-#: inc/opt-in-utils.php:1248
+#: inc/opt-in-utils.php:1456
 msgid "Singapore"
 msgstr ""
 
-#: inc/opt-in-utils.php:1249
+#: inc/opt-in-utils.php:1457
 msgid "Sint Maarten"
 msgstr ""
 
-#: inc/opt-in-utils.php:1250
+#: inc/opt-in-utils.php:1458
 msgid "Slovakia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1251
+#: inc/opt-in-utils.php:1459
 msgid "Slovenia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1252
+#: inc/opt-in-utils.php:1460
 msgid "Solomon Islands"
 msgstr ""
 
-#: inc/opt-in-utils.php:1253
+#: inc/opt-in-utils.php:1461
 msgid "Somalia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1254
+#: inc/opt-in-utils.php:1462
 msgid "South Africa"
 msgstr ""
 
-#: inc/opt-in-utils.php:1255
+#: inc/opt-in-utils.php:1463
 msgid "South Georgia and the South Sandwich Islands"
 msgstr ""
 
-#: inc/opt-in-utils.php:1256
+#: inc/opt-in-utils.php:1464
 msgid "Spain"
 msgstr ""
 
-#: inc/opt-in-utils.php:1257
+#: inc/opt-in-utils.php:1465
 msgid "Sri Lanka"
 msgstr ""
 
-#: inc/opt-in-utils.php:1258
+#: inc/opt-in-utils.php:1466
 msgid "Stateless Persons"
 msgstr ""
 
-#: inc/opt-in-utils.php:1259
+#: inc/opt-in-utils.php:1467
 msgid "Sudan"
 msgstr ""
 
-#: inc/opt-in-utils.php:1260
+#: inc/opt-in-utils.php:1468
 msgid "South Sudan"
 msgstr ""
 
-#: inc/opt-in-utils.php:1261
+#: inc/opt-in-utils.php:1469
 msgid "Suriname"
 msgstr ""
 
-#: inc/opt-in-utils.php:1262
+#: inc/opt-in-utils.php:1470
 msgid "Svalbard and Jan Mayen"
 msgstr ""
 
-#: inc/opt-in-utils.php:1263
+#: inc/opt-in-utils.php:1471
 msgid "Swaziland"
 msgstr ""
 
-#: inc/opt-in-utils.php:1264
+#: inc/opt-in-utils.php:1472
 msgid "Sweden"
 msgstr ""
 
-#: inc/opt-in-utils.php:1265
+#: inc/opt-in-utils.php:1473
 msgid "Switzerland"
 msgstr ""
 
-#: inc/opt-in-utils.php:1266
+#: inc/opt-in-utils.php:1474
 msgid "Syria"
 msgstr ""
 
-#: inc/opt-in-utils.php:1267
+#: inc/opt-in-utils.php:1475
 msgid "Taiwan, Republic of China"
 msgstr ""
 
-#: inc/opt-in-utils.php:1268
+#: inc/opt-in-utils.php:1476
 msgid "Tajikistan"
 msgstr ""
 
-#: inc/opt-in-utils.php:1269
+#: inc/opt-in-utils.php:1477
 msgid "Tanzania"
 msgstr ""
 
-#: inc/opt-in-utils.php:1270
+#: inc/opt-in-utils.php:1478
 msgid "Thailand"
 msgstr ""
 
-#: inc/opt-in-utils.php:1271
+#: inc/opt-in-utils.php:1479
 msgid "Togo"
 msgstr ""
 
-#: inc/opt-in-utils.php:1272
+#: inc/opt-in-utils.php:1480
 msgid "Tokelau"
 msgstr ""
 
-#: inc/opt-in-utils.php:1273
+#: inc/opt-in-utils.php:1481
 msgid "Tonga"
 msgstr ""
 
-#: inc/opt-in-utils.php:1274
+#: inc/opt-in-utils.php:1482
 msgid "Trinidad and Tobago"
 msgstr ""
 
-#: inc/opt-in-utils.php:1275
+#: inc/opt-in-utils.php:1483
 msgid "Tunisia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1276
+#: inc/opt-in-utils.php:1484
 msgid "Turkey"
 msgstr ""
 
-#: inc/opt-in-utils.php:1277
+#: inc/opt-in-utils.php:1485
 msgid "Turkmenistan"
 msgstr ""
 
-#: inc/opt-in-utils.php:1278
+#: inc/opt-in-utils.php:1486
 msgid "Turks and Caicos Islands"
 msgstr ""
 
-#: inc/opt-in-utils.php:1279
+#: inc/opt-in-utils.php:1487
 msgid "Tuvalu"
 msgstr ""
 
-#: inc/opt-in-utils.php:1280
+#: inc/opt-in-utils.php:1488
 msgid "Uganda"
 msgstr ""
 
-#: inc/opt-in-utils.php:1281
+#: inc/opt-in-utils.php:1489
 msgid "Ukraine"
 msgstr ""
 
-#: inc/opt-in-utils.php:1282
+#: inc/opt-in-utils.php:1490
 msgid "United Arab Emirates"
 msgstr ""
 
-#: inc/opt-in-utils.php:1283
+#: inc/opt-in-utils.php:1491
 msgid "United Kingdom"
 msgstr ""
 
-#: inc/opt-in-utils.php:1284
+#: inc/opt-in-utils.php:1492
 msgid "United States of America (USA)"
 msgstr ""
 
-#: inc/opt-in-utils.php:1285
+#: inc/opt-in-utils.php:1493
 msgid "US Minor Outlying Islands"
 msgstr ""
 
-#: inc/opt-in-utils.php:1286
+#: inc/opt-in-utils.php:1494
 msgid "Uruguay"
 msgstr ""
 
-#: inc/opt-in-utils.php:1287
+#: inc/opt-in-utils.php:1495
 msgid "Uzbekistan"
 msgstr ""
 
-#: inc/opt-in-utils.php:1288
+#: inc/opt-in-utils.php:1496
 msgid "Vanuatu"
 msgstr ""
 
-#: inc/opt-in-utils.php:1289
+#: inc/opt-in-utils.php:1497
 msgid "Vatican City"
 msgstr ""
 
-#: inc/opt-in-utils.php:1290
+#: inc/opt-in-utils.php:1498
 msgid "Venezuela"
 msgstr ""
 
-#: inc/opt-in-utils.php:1291
+#: inc/opt-in-utils.php:1499
 msgid "Vietnam"
 msgstr ""
 
-#: inc/opt-in-utils.php:1292
+#: inc/opt-in-utils.php:1500
 msgid "Virgin Islands, British"
 msgstr ""
 
-#: inc/opt-in-utils.php:1293
+#: inc/opt-in-utils.php:1501
 msgid "Virgin Islands, U.S."
 msgstr ""
 
-#: inc/opt-in-utils.php:1294
+#: inc/opt-in-utils.php:1502
 msgid "Wallis And Futuna"
 msgstr ""
 
-#: inc/opt-in-utils.php:1295
+#: inc/opt-in-utils.php:1503
 msgid "Western Sahara"
 msgstr ""
 
-#: inc/opt-in-utils.php:1296
+#: inc/opt-in-utils.php:1504
 msgid "Yemen"
 msgstr ""
 
-#: inc/opt-in-utils.php:1297
+#: inc/opt-in-utils.php:1505
 msgid "Zambia"
 msgstr ""
 
-#: inc/opt-in-utils.php:1298
+#: inc/opt-in-utils.php:1506
 msgid "Zimbabwe"
 msgstr ""
 
-#: inc/opt-in-utils.php:1321
+#: inc/opt-in-utils.php:1529
 msgid "Note: When enabled, this will set a tracking cookie in your visitor’s web browser."
 msgstr ""
 
-#: inc/opt-in-utils.php:1404
+#: inc/opt-in-utils.php:1612
 msgid "Hustle Pro"
 msgstr ""
 
@@ -2854,79 +2854,83 @@ msgstr ""
 msgid "%s Preview"
 msgstr ""
 
-#: inc/front/hustle-module-front-ajax.php:114, inc/front/hustle-module-front-ajax.php:1214
+#: inc/front/hustle-module-front-ajax.php:123, inc/front/hustle-module-front-ajax.php:1260
 msgid "Invalid security token."
 msgstr ""
 
-#: inc/front/hustle-module-front-ajax.php:119
+#: inc/front/hustle-module-front-ajax.php:128
 msgid "Invalid module ID!"
 msgstr ""
 
-#: inc/front/hustle-module-front-ajax.php:129, inc/front/hustle-module-front-ajax.php:1225, inc/front/hustle-module-front-ajax.php:1272, inc/provider/class-hustle-provider-admin-ajax.php:511, inc/provider/class-hustle-provider-admin-ajax.php:736
+#: inc/front/hustle-module-front-ajax.php:138, inc/front/hustle-module-front-ajax.php:1271, inc/front/hustle-module-front-ajax.php:1318, inc/provider/class-hustle-provider-admin-ajax.php:511, inc/provider/class-hustle-provider-admin-ajax.php:736
 msgid "Invalid module!"
 msgstr ""
 
-#: inc/front/hustle-module-front-ajax.php:279
+#: inc/front/hustle-module-front-ajax.php:288
 msgid "Invalid module"
 msgstr ""
 
-#: inc/front/hustle-module-front-ajax.php:283
+#: inc/front/hustle-module-front-ajax.php:292
 msgid "Module is not active"
 msgstr ""
 
-#: inc/front/hustle-module-front-ajax.php:321
+#: inc/front/hustle-module-front-ajax.php:301
+msgid "Module is not currently scheduled"
+msgstr ""
+
+#: inc/front/hustle-module-front-ajax.php:339
 msgid "Error saving form"
 msgstr ""
 
-#: inc/front/hustle-module-front-ajax.php:622
+#: inc/front/hustle-module-front-ajax.php:641
 msgid "reCAPTCHA must be verified to submit the form."
 msgstr ""
 
-#: inc/front/hustle-module-front-ajax.php:650
+#: inc/front/hustle-module-front-ajax.php:669
 msgid "reCAPTCHA validation failed. Please try again."
 msgstr ""
 
-#: inc/front/hustle-module-front-ajax.php:660
+#: inc/front/hustle-module-front-ajax.php:679
 msgid "reCAPTCHA validation failed. The score is too low."
 msgstr ""
 
-#: inc/front/hustle-module-front-ajax.php:699
+#: inc/front/hustle-module-front-ajax.php:718
 msgid "Please complete the Cloudflare Turnstile challenge."
 msgstr ""
 
-#: inc/front/hustle-module-front-ajax.php:728
+#: inc/front/hustle-module-front-ajax.php:747
 msgid "Turnstile validation failed. Please try again."
 msgstr ""
 
-#: inc/front/hustle-module-front-ajax.php:1001, inc/providers/constantcontact/hustle-constantcontact-form-hooks.php:76, inc/providers/mailchimp/hustle-mailchimp-api.php:395, inc/providers/mailchimp/hustle-mailchimp-form-hooks.php:201, inc/providers/mailerlite/hustle-mailerlite-form-hooks.php:161, inc/providers/sendy/hustle-sendy.php:168
+#: inc/front/hustle-module-front-ajax.php:1023, inc/providers/constantcontact/hustle-constantcontact-form-hooks.php:76, inc/providers/mailchimp/hustle-mailchimp-api.php:395, inc/providers/mailchimp/hustle-mailchimp-form-hooks.php:201, inc/providers/mailerlite/hustle-mailerlite-form-hooks.php:161, inc/providers/sendy/hustle-sendy.php:168
 msgid "Something went wrong."
 msgstr ""
 
-#: inc/front/hustle-module-front-ajax.php:1191
+#: inc/front/hustle-module-front-ajax.php:1237
 msgid "K"
 msgstr ""
 
-#: inc/front/hustle-module-front-ajax.php:1192
+#: inc/front/hustle-module-front-ajax.php:1238
 msgid "M"
 msgstr ""
 
-#: inc/front/hustle-module-front-ajax.php:1220
+#: inc/front/hustle-module-front-ajax.php:1266
 msgid "Invalid Request!"
 msgstr ""
 
-#: inc/front/hustle-module-front-ajax.php:1231
+#: inc/front/hustle-module-front-ajax.php:1277
 msgid "Module is not active."
 msgstr ""
 
-#: inc/front/hustle-module-front-ajax.php:1247, inc/front/hustle-module-front-ajax.php:1280
+#: inc/front/hustle-module-front-ajax.php:1293, inc/front/hustle-module-front-ajax.php:1326
 msgid "Stats Successfully saved"
 msgstr ""
 
-#: inc/front/hustle-module-front-ajax.php:1245, inc/front/hustle-module-front-ajax.php:1283
+#: inc/front/hustle-module-front-ajax.php:1291, inc/front/hustle-module-front-ajax.php:1329
 msgid "Error saving stats"
 msgstr ""
 
-#: inc/front/hustle-module-front-ajax.php:1267
+#: inc/front/hustle-module-front-ajax.php:1313
 msgid "Invalid Request: Module id invalid"
 msgstr ""
 
@@ -5927,7 +5931,7 @@ msgstr ""
 msgid "Are you sure you wish to permanently delete this entry?"
 msgstr ""
 
-#: views/admin/email-lists/emails-list.php:346, views/admin/email-lists/pagination-desktop.php:51, views/admin/commons/sui-listing/dialogs/delete-module.php:93, views/admin/commons/sui-listing/elements/actions.php:247, views/admin/commons/sui-listing/elements/bulk-actions.php:44, views/admin/commons/sui-wizard/dialogs/add-schedule.php:655, views/admin/commons/sui-wizard/dialogs/add-schedule.php:725, views/admin/commons/sui-wizard/elements/form-field.php:47, views/admin/commons/sui-wizard/tab-emails/form-fields.php:89, views/admin/commons/sui-wizard/tab-emails/form-fields.php:119, views/admin/commons/sui-wizard/tab-emails/form-fields.php:149
+#: views/admin/email-lists/emails-list.php:346, views/admin/email-lists/pagination-desktop.php:51, views/admin/commons/sui-listing/dialogs/delete-module.php:93, views/admin/commons/sui-listing/elements/actions.php:255, views/admin/commons/sui-listing/elements/bulk-actions.php:44, views/admin/commons/sui-wizard/dialogs/add-schedule.php:655, views/admin/commons/sui-wizard/dialogs/add-schedule.php:725, views/admin/commons/sui-wizard/elements/form-field.php:47, views/admin/commons/sui-wizard/tab-emails/form-fields.php:89, views/admin/commons/sui-wizard/tab-emails/form-fields.php:119, views/admin/commons/sui-wizard/tab-emails/form-fields.php:149
 msgid "Delete"
 msgstr ""
 
@@ -6291,6 +6295,10 @@ msgstr ""
 msgid "Every 2 hours"
 msgstr ""
 
+#: inc/providers/constantcontact/constantcontactv3/hustle-constantcontact-api-v3-client.php:305
+msgid "Unknown error."
+msgstr ""
+
 #: inc/providers/gutenberg/blocks/block-embeds.php:132, inc/providers/gutenberg/blocks/block-popup-trigger.php:102, inc/providers/gutenberg/blocks/block-slidein-trigger.php:102, inc/providers/gutenberg/blocks/block-social-share.php:115, views/admin/commons/sui-wizard/dialogs/edit-field.php:351
 msgid "Additional CSS Classes"
 msgstr ""
@@ -6386,7 +6394,7 @@ msgstr ""
 msgid "Create"
 msgstr ""
 
-#: views/admin/commons/sui-listing/listing.php:49, views/admin/commons/sui-listing/dialogs/import-module.php:100, views/admin/commons/sui-listing/elements/actions.php:226, views/admin/commons/sui-listing/elements/empty-message.php:58
+#: views/admin/commons/sui-listing/listing.php:49, views/admin/commons/sui-listing/dialogs/import-module.php:100, views/admin/commons/sui-listing/elements/actions.php:234, views/admin/commons/sui-listing/elements/empty-message.php:58
 msgid "Import"
 msgstr ""
 
@@ -7884,17 +7892,17 @@ msgstr ""
 msgid "Are you sure you wish reset the tracking data of this module?"
 msgstr ""
 
-#: views/admin/commons/sui-listing/elements/actions.php:209
+#: views/admin/commons/sui-listing/elements/actions.php:213
 msgid "Export"
 msgstr ""
 
 #. translators: module type capitalized and in singular
-#: views/admin/commons/sui-listing/elements/actions.php:243
+#: views/admin/commons/sui-listing/elements/actions.php:251
 msgid "Delete %s"
 msgstr ""
 
 #. translators: module type in small caps and in singular
-#: views/admin/commons/sui-listing/elements/actions.php:245
+#: views/admin/commons/sui-listing/elements/actions.php:253
 msgid "Are you sure you wish to permanently delete this %s? Its additional data, like subscriptions and tracking data, will be deleted as well."
 msgstr ""
 

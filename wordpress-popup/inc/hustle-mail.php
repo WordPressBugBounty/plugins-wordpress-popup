@@ -203,7 +203,10 @@ class Hustle_Mail {
 			return false;
 		}
 
-		if ( ! filter_var( $referer, FILTER_VALIDATE_URL ) ) {
+		// The referer comes from the request, so it must point to this site.
+		// Otherwise the emailed link would carry a valid token to a host the
+		// sender chose rather than to this site's unsubscribe page.
+		if ( ! Opt_In_Utils::is_internal_url( $referer ) ) {
 			Opt_In_Utils::maybe_log( __METHOD__, 'The provided referer is not valid.' );
 			return false;
 		}
@@ -233,10 +236,22 @@ class Hustle_Mail {
 	 * @return string
 	 */
 	public static function get_unsubscribe_link( $email, $modules_id, $referer = '' ) {
-		if ( ! $referer ) {
+		// Callers may pass a request supplied referer, so fall back to the
+		// configured unsubscribe page whenever it isn't a URL on this site.
+		if ( ! Opt_In_Utils::is_internal_url( $referer ) ) {
 			$referer = get_option( 'hustle_unsubscribe_page' );
+
+			// The saved page keeps the scheme it had when its post was saved, so a
+			// site that moved to https later can still hold an http address. It
+			// comes from WordPress rather than the request, so upgrade it instead
+			// of dropping the link. The host and port are still checked below.
+			if ( is_string( $referer ) && '' !== $referer && ! Opt_In_Utils::is_internal_url( $referer ) ) {
+				// HTTP's default port must not become a custom HTTPS port.
+				$referer = preg_replace( '~^(http://[^/?#]+):0*80(?=[/?#]|$)~i', '$1', $referer );
+				$referer = set_url_scheme( $referer, 'https' );
+			}
 		}
-		if ( ! $referer ) {
+		if ( ! Opt_In_Utils::is_internal_url( $referer ) ) {
 			return '';
 		}
 		$module = Hustle_Module_Model::new_instance();

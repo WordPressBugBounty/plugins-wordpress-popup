@@ -495,9 +495,9 @@ class Hustle_Module_Renderer extends Hustle_Renderer_Abstract {
 		 */
 		$class = apply_filters( 'hustle_cta_extra_classes', $class, $cta_type, $target );
 		$html  = '';
-		$html  .= sprintf( '<a class="hustle-button hustle-button-cta %1$s" %2$s %3$s>', esc_attr( $class ), $data, 'data-cta-type="' . esc_attr( $cta_type ) . '"' );
-		$html  .= $label;
-		$html  .= '</a>';
+		$html .= sprintf( '<a class="hustle-button hustle-button-cta %1$s" %2$s %3$s>', esc_attr( $class ), $data, 'data-cta-type="' . esc_attr( $cta_type ) . '"' );
+		$html .= $label;
+		$html .= '</a>';
 
 		/**
 		 * Filter the markup each CTA.
@@ -2230,7 +2230,7 @@ class Hustle_Module_Renderer extends Hustle_Renderer_Abstract {
 		$response = array(
 			'html'   => '',
 			'style'  => array(),
-			'script' => array(),
+			'script' => '',
 			'module' => $this->module,
 		);
 
@@ -2256,7 +2256,7 @@ class Hustle_Module_Renderer extends Hustle_Renderer_Abstract {
 			// Load the Turnstile script if the module has it, and if the credentials are stored.
 			if ( $this->is_turnstile_active( $fields ) ) {
 				// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript
-				$response['script'] = ( isset( $response['script'] ) ? $response['script'] : '' ) . '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>';
+				$response['script'] .= '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>';
 			}
 		}
 

@@ -117,7 +117,6 @@ if ( ! class_exists( 'Hustle_Admin_Page_Abstract' ) ) :
 		public function register_admin_menu() {
 			$this->page_slug = add_submenu_page( 'hustle', $this->page_title, esc_html( $this->page_menu_title ), $this->page_capability, $this->page, array( $this, 'render_main_page' ) );
 
-			add_action( 'admin_init', array( $this, 'maybe_export' ) );
 			add_action( 'load-' . $this->page_slug, array( $this, 'current_page_loaded' ) );
 		}
 
@@ -363,6 +362,46 @@ if ( ! class_exists( 'Hustle_Admin_Page_Abstract' ) ) :
 		}
 
 		/**
+		 * Gets the nonce action guarding the export of the given module.
+		 *
+		 * The action is bound to the module so that a nonce handed out for a module
+		 * the user may export can't be replayed to export a different one.
+		 *
+		 * @since 7.8.14.6
+		 * @param int $module_id Module id.
+		 * @return string
+		 */
+		public static function get_module_export_nonce_action( $module_id ) {
+			return 'hustle_module_export_' . (int) $module_id;
+		}
+
+		/**
+		 * Checks whether the current request is allowed to export the given module.
+		 *
+		 * The export returns the module's whole configuration, so it's limited to the
+		 * users who are allowed to edit that very module. Holding 'hustle_edit_module'
+		 * isn't enough on its own, since the module's own "edit roles" are what decide.
+		 *
+		 * @since 7.8.14.6
+		 * @param int|false|null    $module_id Module id as it came in the request.
+		 * @param string|false|null $nonce     Nonce as it came in the request.
+		 * @return bool True when the module can be exported.
+		 */
+		public static function is_module_export_allowed( $module_id, $nonce ) {
+
+			$module_id = (int) $module_id;
+			if ( ! $module_id ) {
+				return false;
+			}
+
+			if ( ! wp_verify_nonce( $nonce, self::get_module_export_nonce_action( $module_id ) ) ) {
+				return false;
+			}
+
+			return Opt_In_Utils::is_user_allowed( 'hustle_edit_module', $module_id );
+		}
+
+		/**
 		 * Exports a single module.
 		 * Used by Dashboard and Listing.
 		 *
@@ -372,11 +411,9 @@ if ( ! class_exists( 'Hustle_Admin_Page_Abstract' ) ) :
 		protected function export_module() {
 
 			$nonce = filter_input( INPUT_POST, '_wpnonce', FILTER_SANITIZE_SPECIAL_CHARS );
-			if ( ! wp_verify_nonce( $nonce, 'hustle_module_export' ) ) {
-				return;
-			}
-			$id = filter_input( INPUT_POST, 'id', FILTER_VALIDATE_INT );
-			if ( ! $id ) {
+			$id    = filter_input( INPUT_POST, 'id', FILTER_VALIDATE_INT );
+
+			if ( ! self::is_module_export_allowed( $id, $nonce ) ) {
 				return;
 			}
 			// Plugin data.

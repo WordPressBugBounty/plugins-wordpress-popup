@@ -87,6 +87,7 @@ class ComposerStaticInitd45a15be3ceca75ee1c0c2f87d2b07c1
         'Hustle_Aweber_Form_Hooks' => __DIR__ . '/../..' . '/inc/providers/aweber/hustle-aweber-form-hooks.php',
         'Hustle_Aweber_Form_Settings' => __DIR__ . '/../..' . '/inc/providers/aweber/hustle-aweber-form-settings.php',
         'Hustle_Background_Conversion_Log' => __DIR__ . '/../..' . '/inc/hustle-background-conversion-log.php',
+        'Hustle_Black_Friday_Campaign' => __DIR__ . '/../..' . '/inc/class-hustle-black-friday-campaign.php',
         'Hustle_Campaignmonitor' => __DIR__ . '/../..' . '/inc/providers/campaignmonitor/hustle-campaignmonitor.php',
         'Hustle_Campaignmonitor_API' => __DIR__ . '/../..' . '/inc/providers/campaignmonitor/hustle-campaignmonitor-api.php',
         'Hustle_Campaignmonitor_Form_Hooks' => __DIR__ . '/../..' . '/inc/providers/campaignmonitor/hustle-campaignmonitor-form-hooks.php',
