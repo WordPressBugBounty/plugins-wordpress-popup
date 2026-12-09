@@ -312,6 +312,7 @@ class Hustle_Module_Front {
 				'display_check_nonce'   => wp_create_nonce( 'hustle_display_check' ),
 				'conversion_nonce'      => wp_create_nonce( 'hustle_log_conversion' ),
 				'form_submit_nonce'     => wp_create_nonce( 'hustle_module_form_submit' ),
+				'update_shares_nonce'   => wp_create_nonce( 'hustle_update_network_shares' ),
 			)
 		);
 
@@ -1151,7 +1152,15 @@ class Hustle_Module_Front {
 	 * @return null|void
 	 */
 	public static function maybe_unsubscribe_page( $post_ID, $post_after, $post_before ) {
-		if ( ! strpos( $post_after->post_content, 'wd_hustle_unsubscribe' ) ) {
+		if ( 'publish' !== $post_after->post_status ) {
+			return;
+		}
+
+		if ( ! current_user_can( 'hustle_edit_settings' ) ) {
+			return;
+		}
+
+		if ( false === strpos( $post_after->post_content, 'wd_hustle_unsubscribe' ) ) {
 			return;
 		}
 

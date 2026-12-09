@@ -1,6 +1,6 @@
 === Hustle - Email Marketing, Lead Generation, Optins, Popups ===
 Plugin Name: Hustle - Email Marketing, Lead Generation, Opt-ins, Popups
-Version: 7.8.14.6
+Version: 7.8.14.7
 Author: WPMU DEV
 Author URI: https://wpmudev.com/
 Contributors: WPMUDEV
@@ -8,7 +8,7 @@ Tags: marketing, popup, optin, newsletter, subscription form, email, advertise, 
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 7.8.14.6
+Stable tag: 7.8.14.7
 
 Setup email optin forms, popups, newsletter forms & subscription forms to generate email leads with the best marketing popup builder
 
@@ -188,6 +188,13 @@ We take plugin security incredibly seriously; if you have a bug or vulnerability
 5. Build beautiful pop-ups with any of the 4 included layouts.
 
 == Changelog ==
+
+= 7.8.14.7 ( 2026-12-09 )
+
+- Fix: HTML tags displayed in the success notice when deleting a custom color palette in Hustle Settings.
+- Fix: Alignment issues between field icons and default text.
+- Fix: Placeholder text overlapping with user input when embedding Hustle modules in Elementor Popups.
+- Fix: Security improvements
 
 = 7.8.14.6 ( 2026-11-17 )
 

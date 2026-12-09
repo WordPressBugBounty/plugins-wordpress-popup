@@ -109,12 +109,6 @@ class Hustle_Migration {
 	 * @return boolean
 	 */
 	private function is_migration() {
-
-		// If migration is being forced, do it.
-		if ( filter_input( INPUT_GET, 'reset_migration', FILTER_VALIDATE_BOOLEAN ) ) {
-			return true;
-		}
-
 		// If migration was already done, skip.
 		if ( self::is_migrated( 'hustle_30_migrated' ) ) {
 			return false;

@@ -71,12 +71,6 @@ class Hustle_410_Migration {
 	 * @return bool
 	 */
 	private function is_migrating() {
-
-		// If migration is being forced, do it.
-		if ( filter_input( INPUT_GET, 'run_41_migration', FILTER_VALIDATE_BOOLEAN ) ) {
-			return true;
-		}
-
 		// If migration was already done, skip.
 		if ( Hustle_Migration::is_migrated( self::MIGRATION_FLAG ) ) {
 			$prev_version = Hustle_Migration::get_previous_installed_version();

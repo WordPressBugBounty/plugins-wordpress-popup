@@ -117,7 +117,7 @@ class Hustle_Settings_Page extends Hustle_Admin_Page_Abstract {
 
 			$deleted_name = '<span style="color:#333;"><strong>' . esc_html( $deleted_name ) . '</strong></span>';
 			/* translators: %s: palette name */
-			$current_array['messages']['palette_deleted'] = esc_html( sprintf( __( '%s - Palette deleted successfully.', 'hustle' ), $deleted_name ) );
+			$current_array['messages']['palette_deleted'] = sprintf( esc_html__( '%s - Palette deleted successfully.', 'hustle' ), $deleted_name );
 		}
 
 		$palettes = array();

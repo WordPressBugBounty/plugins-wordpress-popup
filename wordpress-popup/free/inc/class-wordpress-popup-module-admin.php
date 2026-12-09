@@ -42,8 +42,6 @@ class WordPress_Popup_Module_Admin {
 		add_action( 'admin_print_footer_scripts', array( $this, 'print_upsell_menu_item_script' ) );
 		// Initialize the cross-sell class to add the cross-sell notice in the free module.
 		new Hustle_Cross_Sell();
-		// Initialize the Black Friday campaign sub module.
-		new Hustle_Black_Friday_Campaign();
 	}
 
 	/**

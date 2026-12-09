@@ -82,7 +82,6 @@ return array(
     'Hustle_Aweber_Form_Hooks' => $baseDir . '/inc/providers/aweber/hustle-aweber-form-hooks.php',
     'Hustle_Aweber_Form_Settings' => $baseDir . '/inc/providers/aweber/hustle-aweber-form-settings.php',
     'Hustle_Background_Conversion_Log' => $baseDir . '/inc/hustle-background-conversion-log.php',
-    'Hustle_Black_Friday_Campaign' => $baseDir . '/inc/class-hustle-black-friday-campaign.php',
     'Hustle_Campaignmonitor' => $baseDir . '/inc/providers/campaignmonitor/hustle-campaignmonitor.php',
     'Hustle_Campaignmonitor_API' => $baseDir . '/inc/providers/campaignmonitor/hustle-campaignmonitor-api.php',
     'Hustle_Campaignmonitor_Form_Hooks' => $baseDir . '/inc/providers/campaignmonitor/hustle-campaignmonitor-form-hooks.php',

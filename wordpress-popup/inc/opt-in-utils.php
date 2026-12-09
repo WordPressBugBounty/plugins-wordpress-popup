@@ -1635,6 +1635,13 @@ class Opt_In_Utils {
 			return;
 		}
 
+		if (
+			empty( $settings['labels_enabled'] ) ||
+			true !== $settings['labels_enabled']
+		) {
+			return;
+		}
+
 		return $settings['labels_config'][1107020]['name'];
 	}
 

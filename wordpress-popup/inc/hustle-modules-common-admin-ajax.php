@@ -1003,6 +1003,10 @@ if ( ! class_exists( 'Hustle_Modules_Common_Admin_Ajax' ) ) :
 				wp_send_json_error();
 			}
 
+			if ( ! $module->active && ! current_user_can( 'hustle_create' ) ) {
+				wp_send_json_error();
+			}
+
 			$html  = self::get_block_markup( $module );
 			$style = '';
 			if ( '' !== $html ) {

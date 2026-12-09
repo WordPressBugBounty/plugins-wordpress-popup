@@ -25,7 +25,6 @@ class Hustle_Module_Front_Ajax {
 
 		// Update the number of shares of each network.
 		add_action( 'wp_ajax_hustle_update_network_shares', array( $this, 'get_networks_native_shares' ) );
-		add_action( 'wp_ajax_nopriv_hustle_update_network_shares', array( $this, 'get_networks_native_shares' ) );
 
 		// When a conversion happens.
 		add_action( 'wp_ajax_hustle_module_converted', array( $this, 'log_module_conversion' ) );
@@ -858,7 +857,7 @@ class Hustle_Module_Front_Ajax {
 			return '';
 		}
 
-		$message = do_shortcode( wp_kses_post( stripslashes( $raw_message ) ) );
+		$message = wp_kses_post( do_shortcode( stripslashes( $raw_message ) ) );
 
 		return Opt_In_Utils::replace_placeholders_in_html( $message, $placeholders );
 	}
@@ -1217,6 +1216,10 @@ class Hustle_Module_Front_Ajax {
 	 * @since 4.0 Get the networks' names from frontend.
 	 */
 	public function get_networks_native_shares() {
+		$nonce = filter_input( INPUT_POST, '_nonce', FILTER_SANITIZE_SPECIAL_CHARS );
+		if ( ! $nonce || ! wp_verify_nonce( $nonce, 'hustle_update_network_shares' ) ) {
+			wp_send_json_error( __( 'Invalid security token.', 'hustle' ) );
+		}
 
 		// TODO: check the networks are the ones that have APIs, and sanitize.
 		$networks = filter_input( INPUT_POST, 'networks', FILTER_SANITIZE_SPECIAL_CHARS, FILTER_REQUIRE_ARRAY );
@@ -1225,6 +1228,20 @@ class Hustle_Module_Front_Ajax {
 
 		if ( ! $networks || false === $post_id || is_null( $post_id ) ) {
 			wp_send_json_error();
+		}
+
+		if ( 0 === (int) $post_id ) {
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_send_json_error( __( 'Sorry, you are not allowed to do that.', 'hustle' ) );
+			}
+		} else {
+			$post = get_post( $post_id );
+			if ( ! $post ) {
+				wp_send_json_error( __( 'Invalid post ID!', 'hustle' ) );
+			}
+			if ( ! current_user_can( 'edit_post', $post_id ) ) {
+				wp_send_json_error( __( 'Sorry, you are not allowed to do that.', 'hustle' ) );
+			}
 		}
 
 		$module_instance = Hustle_SShare_Model::new_instance();
